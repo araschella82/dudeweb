@@ -1,4 +1,4 @@
-# DudeWeb 2.7.1
+# DudeWeb 2.7.2
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/757ff918eb1d1d5cc115b020cf4d40c1be98d836/install-dudeweb-2.0.sh -o "$f" &&
-echo "fc03d3e4975e95aec4021e3e478cd15097638e7524708d6b489d9ea652f96c95  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/5eb538e06121ef01f2a48cff34597e542403b25b/install-dudeweb-2.0.sh -o "$f" &&
+echo "823313aa826b5587c1ace12d93fa12583690aff8c9796d6abb43d6aba44b526e  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -62,3 +62,7 @@ Gli amministratori possono modificare titolo, intervallo di aggiornamento e fuso
 ## Mappe manuali (2.7)
 
 Nel cliente apri Impostazioni → Mappe e scegli Modifica dispositivi e collegamenti accanto alla mappa manuale. Dopo il salvataggio si riapre la mappa.
+
+## Dashboard (2.7.2)
+
+Il riepilogo e le schede cliente mostrano gli avvisi attivi in rosso e quelli ignorati in arancione. Il totale include entrambi i gruppi.
