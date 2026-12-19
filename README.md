@@ -1,4 +1,4 @@
-# DudeWeb 2.19.2
+# DudeWeb 2.19.3
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/5d80d2da1e2cb0802ab80107d6ede01eebb17a43/install-dudeweb-2.0.sh -o "$f" &&
-echo "e753dc2c1e1bf0e83b6c1c4ea75ffb0c2b49b2f38c7bc5103dc2eb9a9e9cf4e9  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/ae36399d9b82715671123ca8059ac3556cae9dc1/install-dudeweb-2.0.sh -o "$f" &&
+echo "6f23110ee09caf91b882b3d648ba71b288e4f53a76c6dae87cda196324993187  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -132,3 +132,6 @@ Prima installazione e aggiornamento individuano la versione PHP-FPM configurata 
 
 ## MariaDB in 2.19.2
 Installazione e aggiornamento configurano systemd per ricreare `/run/mysqld` a ogni avvio di MariaDB. Lo script avvia il servizio se fermo e verifica la connessione SQL prima del backup di aggiornamento.
+
+## SFTP in 2.19.3
+Il generatore accetta impronte SSH SHA256 con o senza il carattere `=` finale di RouterOS. Dopo l’aggiornamento scarica nuovamente il file `.rsc` da Collega Dude Server.
