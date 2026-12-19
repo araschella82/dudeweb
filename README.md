@@ -1,4 +1,4 @@
-# DudeWeb 2.23.0
+# DudeWeb 2.24.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/839ffdd1f703542f72e528c024087370ef77d592/install-dudeweb-2.0.sh -o "$f" &&
-echo "29e1b35890524651285da82e712e8b67c2b20e17703e4738d783731e15e6c4de  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c7be9e62f463908ea360f8cd54ff6b241bb96fb3/install-dudeweb-2.0.sh -o "$f" &&
+echo "e70f365465a697cd0afec9fd578fff16d7b677bb4641e2779955d6111b9cd78b  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -169,3 +169,9 @@ Nella scheda dispositivo l’amministratore può selezionare **Escludi dagli avv
 Dopo l’installazione o l’aggiornamento esegui sul nodo Proxmox `bash install-dudeweb-2.0.sh --browser 124` usando lo stesso file verificato e il tuo ID container. Il modulo aggiunge Chromium Debian, Node.js, Playwright Core e un servizio locale su socket Unix. Richiede accesso ai repository Debian e a registry.npmjs.org. Il controllo esegue Chromium con sandbox e prova il socket. Se il CT blocca i namespace utente la prova può fallire. Consulta `journalctl -u dudeweb-browser-check -u dudeweb-browser` nel CT.
 
 Come amministratore, apri la scheda dispositivo, seleziona IPv4, protocollo e porta, poi Browser remoto. Il CT deve avere una rotta diretta. Usa HTTPS con verifica del certificato. Ogni sessione avvia un profilo temporaneo, massimo due sessioni simultanee, chiusura dopo cinque minuti di inattività o un’ora totale. I filtri del browser limitano le richieste alla destinazione selezionata. Mantieni i controlli di rete del CT e usa solo apparati fidati. Pagine con risorse esterne, finestre secondarie, autenticazione HTTP nativa e trasferimenti file possono richiedere Management esterno.
+
+## WebFig · 2.24.0
+
+L’amministratore può configurare WebFig nella scheda dispositivo. Scegli HTTPS, IPv4 e porta del servizio www-ssl. Salva utente e password nella sezione WebFig, poi premi Apri WebFig. Il browser remoto tenta un solo accesso sul modulo RouterOS riconosciuto. Richiede un certificato valido per l’IPv4 e riconosciuto dal browser del container. Non usa eccezioni TLS. Pagine personalizzate o accessi con ulteriori verifiche possono richiedere l’accesso manuale.
+
+I dati sono cifrati con una chiave derivata dal segreto di configurazione e vincolata al cliente, alla mappa, al dispositivo, all’indirizzo e alla porta. Proteggi anche i backup e il file di configurazione. Il pulsante Elimina accesso cancella le credenziali salvate, senza revocare sessioni già aperte.
