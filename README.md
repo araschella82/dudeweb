@@ -1,4 +1,4 @@
-# DudeWeb 2.7
+# DudeWeb 2.7.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/cf9fb4b73d4f42c0a048a7ecab157a789b0d23cd/install-dudeweb-2.0.sh -o "$f" &&
-echo "09a7c029ec632408b55f0dacde0d569bb0b25c79c73ceb4cf84590c6cfa6037a  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/757ff918eb1d1d5cc115b020cf4d40c1be98d836/install-dudeweb-2.0.sh -o "$f" &&
+echo "fc03d3e4975e95aec4021e3e478cd15097638e7524708d6b489d9ea652f96c95  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -53,7 +53,7 @@ Gli amministratori possono aprire **Impostazioni** dalla scheda cliente o dal ti
 
 ## Più RouterBOARD per i ping (2.5)
 
-Nel menu amministrativo RouterBOARD aggiungi ogni router, copia il token mostrato una sola volta e scarica il relativo script. Imposta baseUrl e probeKey, importa su RouterOS e abilita il timer indicato. Assegna ogni mappa MikroTik a un solo router. Ogni router può gestire più mappe. Le assegnazioni sospendono i token precedenti per i ping della mappa finché non scegli Token originale. La revoca non trasferisce i ping ad altri router. Eventi e sincronizzazione SFTP restano separati.
+In Impostazioni → RouterBOARD e CHR aggiungi ogni router, copia il token mostrato una sola volta e scarica il relativo script. Imposta baseUrl e probeKey, importa su RouterOS e abilita il timer indicato. Assegna ogni mappa MikroTik a un solo router. Ogni router può gestire più mappe. Le assegnazioni sospendono i token precedenti per i ping della mappa finché non scegli Token originale. La revoca non trasferisce i ping ad altri router. Eventi e sincronizzazione SFTP restano separati.
 
 ## Impostazioni (2.6)
 
