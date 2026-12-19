@@ -1,4 +1,4 @@
-# DudeWeb 2.11
+# DudeWeb 2.13
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/af8c044cbeb3cf3f4c18f9f3e27dc9968e03713f/install-dudeweb-2.0.sh -o "$f" &&
-echo "b76fd7400c96817cddcd2b16f01a5879c79a2dd3a2a3a5e71e12512270218755  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/fb4be133f86fb37e5e0ccb519ff5f92c3e56ad71/install-dudeweb-2.0.sh -o "$f" &&
+echo "aa04c4830442d24adc7ca4e38cd51057a37825c2f78c680940ec8fb2da9ed49d  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -86,3 +86,9 @@ Nella scheda dispositivo scegli l’IPv4 e la sorgente in Ping tramite. Salva pe
 ## Monitoraggio RouterBOARD (2.11)
 
 La dashboard amministrativa e Impostazioni → RouterBOARD e CHR mostrano stato, ultimo contatto e dispositivi assegnati ai ping. Dopo 90 secondi senza contatti il router risulta in ritardo, dopo 180 disconnesso. Per ricevere versione RouterOS, CPU, RAM e uptime dai router già registrati scegli Scarica aggiornamento .rsc per ciascuno e importa il file sul router corrispondente. Sostituisce il codice di DWRouter con il relativo ID, incluse eventuali personalizzazioni, e conserva il timer. Rimuovi il file contenente il token dopo l’importazione. Gli script precedenti continuano a gestire i ping. In Gestione account le caselle sono allineate ai nomi dei clienti.
+
+## Dispositivi per router e ping configurabili (2.12 e 2.13)
+
+Nella dashboard amministrativa seleziona il nome o il conteggio della RouterBOARD per vedere tutti i dispositivi assegnati con stato, cliente, mappa e ultimo test. Seleziona un dispositivo per centrarlo sulla mappa.
+
+In Impostazioni → Monitoraggio ICMP imposta da 1 a 10 ping per test e da 30 a 3600 secondi di attesa minima dalla fine del test precedente. I valori iniziali sono 3 e 60. Il timer RouterOS da 30 secondi e il carico possono allungare i tempi. Gli script precedenti usano sempre 3 ping. Dopo aver aggiornato il server importa una volta il file di aggiornamento .rsc per ciascuno script installato. Il file sostituisce le personalizzazioni del codice e mantiene il timer.
