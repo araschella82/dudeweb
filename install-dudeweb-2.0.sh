@@ -1,6 +1,6 @@
 #!/bin/bash
 set -Eeuo pipefail
-umask 077
+umask 022
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/app.tgz" "$tmp/setup.sh"; rmdir "$tmp"' EXIT
 base64 -d > "$tmp/app.tgz" <<'PAYLOAD'
@@ -1645,6 +1645,15 @@ if [[ ${1:-} == --check ]]; then tar tzf "$tmp/app.tgz"; exit 0; fi
 for cmd in pct pveam pvesm pvesh ip; do command -v "$cmd" >/dev/null; done
 id=$(pvesh get /cluster/nextid)
 [[ $id =~ ^[1-9][0-9]{2,8}$ ]]
+# Never reuse a residual LXC directory from an interrupted creation.
+maxid=$((id+50))
+while [[ -e /var/lib/lxc/$id || -L /var/lib/lxc/$id || -e /var/lib/vz/images/$id ]]; do
+ echo "ID $id con directory preesistente. Cerco un altro ID libero."
+ for ((id++;id<=maxid;id++)); do
+   if pvesh get /cluster/nextid --vmid "$id" >/dev/null 2>&1; then break; fi
+ done
+ ((id<=maxid)) || exit 1
+done
 choose(){
  local val
  read -rp "$1 [$2] > " val
