@@ -1,4 +1,4 @@
-# DudeWeb 2.26.0
+# DudeWeb 2.27.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/727fc3f1b544c1dbe3705e6128f427bc836859df/install-dudeweb-2.0.sh -o "$f" &&
-echo "23f52ab4cee14cb242695596c8a8f2e04bdbb2f26cbde457b3dcce0c0b93cf48  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/2dc91318ffd371e48fd8e426256bf2453146b48b/install-dudeweb-2.0.sh -o "$f" &&
+echo "99d3fa2e74442fb3318306c329673c01fc523c30f09b703a7fb59818dfcb948f  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -37,7 +37,7 @@ Trascina un dispositivo oppure usa i tasti freccia dopo averlo selezionato. Prem
 
 ## Funzioni ripristinate nella 2.1
 
-Il nome del file di installazione rimane invariato. La pagina Clienti mostra gli apparati offline e la durata. Gestione account permette di creare utenti in lettura per cliente. Seleziona un dispositivo e premi Apri scheda per storico, Management e WinBox (richiede il launcher Windows). Nella pagina Monitoraggio ICMP delle mappe MikroTik trovi notifiche The Dude e token globale. Il ping globale esclude le mappe locali, quelle con token dedicato e quelle in modalità eventi. Per importare lo stato iniziale seleziona mappe MikroTik con servizio Ping. Quando attivi gli eventi, i ping della mappa vengono sospesi.
+Il nome del file di installazione rimane invariato. La pagina Clienti mostra gli apparati offline e la durata. Gestione account permette di creare utenti in lettura per cliente. Seleziona un dispositivo e premi Apri scheda per storico, Management e WinBox integrato (modulo opzionale nel CT). Nella pagina Monitoraggio ICMP delle mappe MikroTik trovi notifiche The Dude e token globale. Il ping globale esclude le mappe locali, quelle con token dedicato e quelle in modalità eventi. Per importare lo stato iniziale seleziona mappe MikroTik con servizio Ping. Quando attivi gli eventi, i ping della mappa vengono sospesi.
 
 ## Dashboard 2.2
 
@@ -189,3 +189,9 @@ In Management, Salva rimane accanto ai campi. I quattro pulsanti di apertura son
 Nella scheda Monitoraggio del dispositivo scegli tipo linea, operatore e paese (comune o località). Usa **Aggiungi alla lista** per inserire un valore personalizzato e **Salva linea** per renderlo disponibile. Per località omonime indica anche la provincia. I dati sono legati agli identificativi di cliente, mappa, nodo e dispositivo.
 
 In **Guasti di zona** gli offline sono raggruppati per località e distinti tra attivi e ignorati. Seleziona un paese e premi Filtra. L’amministratore può aprire un guasto per la località, eventualmente limitato a operatore e tipo di linea. Il guasto resta aperto fino alla chiusura manuale. Le note e lo storico degli ultimi 100 guasti chiusi sono riservati all’amministratore. Gli utenti vedono i guasti delle zone associate alle linee dei loro clienti. Gli avvisi individuali restano attivi. Per aggiornare la vista usa **Aggiorna elenco**.
+
+## WinBox integrato
+
+Dopo l’aggiornamento alla 2.27.0 esegui `bash "$f" --winbox 124` sul nodo con lo stesso script verificato, sostituendo 124 con il tuo CT. Il modulo scarica [WinBox Linux 4.5](https://mikrotik.com/download/winbox), verifica SHA-256 e prova l’avvio in isolamento. Richiede amd64 e namespace utente e rete disponibili per bubblewrap. Se il test fallisce, controlla il messaggio prima di usare WinBox.
+
+Come amministratore apri **Dispositivo → Management → WinBox integrato**. Il CT deve raggiungere l’IPv4 selezionato e la porta configurata (predefinita 8291). Verifica la destinazione nell’intestazione. Dentro WinBox usa sempre `127.0.0.1:8291` in Connect To. Inserisci le credenziali nel client tramite DudeWeb su HTTPS fidato. La sessione usa un profilo temporaneo e il display privato. È ammessa una sola sessione alla volta per CT, per un massimo di un’ora e cinque minuti di inattività. Premi Chiudi al termine.
