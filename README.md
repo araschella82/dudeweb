@@ -1,4 +1,4 @@
-# DudeWeb 2.15
+# DudeWeb 2.16
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/4f3e332c657f996bcfa10c7397fc273cfbcc0cf0/install-dudeweb-2.0.sh -o "$f" &&
-echo "40f33923632c1eb1f2acdf983068692a23414e32618a05f3dc0911dd93991127  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/f3ee7d4f7c0d134e845d00f1b47a2c8a53236965/install-dudeweb-2.0.sh -o "$f" &&
+echo "8e41b9ec04b575f1666b03bf7797aaafaa6bb61815245d6a46445dd5f73dba84  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -102,3 +102,7 @@ Se il certificato pubblico locale è esportabile ma presenta avvisi, controlla l
 ## Certificato HTTPS locale (2.15)
 
 Salva baseUrl in Impostazioni generali. In Certificato HTTPS locale verifica il nome DNS o IP, apri Rigenera certificato HTTPS e conferma. Il servizio locale dudeweb-tls.socket genera una nuova chiave e un certificato autofirmato di 365 giorni valido solo per quel nome o IP. Conserva la coppia precedente in /var/lib/dudeweb-tls, ricarica Nginx e controlla la connessione locale e l’impronta, con tentativo di ripristino in caso di errore. Verifica la nuova impronta e aggiorna browser e RouterBOARD che si fidavano del vecchio certificato. Il certificato del proxy esterno resta invariato.
+
+## Verifica HTTPS degli script RouterOS (2.16)
+
+In Impostazioni generali seleziona la modalità HTTPS e salva. La verifica è attiva per impostazione predefinita. Senza verifica, i file .rsc di monitoraggio omettono il certificato e usano check-certificate=no per entrambe le richieste. Un intermediario potrebbe intercettare il token e alterare le risposte. Per i router già configurati scarica e importa il file di aggiornamento .rsc. Il certificato del server e i comandi degli eventi The Dude restano invariati.
