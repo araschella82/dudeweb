@@ -1,4 +1,4 @@
-# DudeWeb 2.13
+# DudeWeb 2.14
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/fb4be133f86fb37e5e0ccb519ff5f92c3e56ad71/install-dudeweb-2.0.sh -o "$f" &&
-echo "aa04c4830442d24adc7ca4e38cd51057a37825c2f78c680940ec8fb2da9ed49d  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/f5f1fcb6968951f02aa3ca4f286f067cb06ad40d/install-dudeweb-2.0.sh -o "$f" &&
+echo "545092e831d13e7213f616f66b5ba12ccea7abee59673f92c2a6be3c15ad40af  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -92,3 +92,9 @@ La dashboard amministrativa e Impostazioni → RouterBOARD e CHR mostrano stato,
 Nella dashboard amministrativa seleziona il nome o il conteggio della RouterBOARD per vedere tutti i dispositivi assegnati con stato, cliente, mappa e ultimo test. Seleziona un dispositivo per centrarlo sulla mappa.
 
 In Impostazioni → Monitoraggio ICMP imposta da 1 a 10 ping per test e da 30 a 3600 secondi di attesa minima dalla fine del test precedente. I valori iniziali sono 3 e 60. Il timer RouterOS da 30 secondi e il carico possono allungare i tempi. Gli script precedenti usano sempre 3 ping. Dopo aver aggiornato il server importa una volta il file di aggiornamento .rsc per ciascuno script installato. Il file sostituisce le personalizzazioni del codice e mantiene il timer.
+
+## Ping personalizzati e certificato locale (2.14)
+
+Nella scheda dispositivo lascia vuoto il numero di ping o l’intervallo per ereditare il corrispondente valore generale. Usa valori generali ripristina entrambi i campi. Conferma con Salva ping. Gli script 2.13 sono compatibili. Il server raggruppa i test con lo stesso numero di ping, quindi il tempo di attesa effettivo può aumentare.
+
+Se il certificato pubblico locale è esportabile ma presenta avvisi, controlla l’impronta e seleziona Includi comunque il certificato locale per Fetch solo se lo riconosci. La verifica HTTPS resta attiva. Includere il certificato non ne corregge la scadenza o i nomi.
