@@ -1,4 +1,4 @@
-# DudeWeb 2.9.1
+# DudeWeb 2.10
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/62274ffa361b99841a9ca3d3da78f8c4d49798fc/install-dudeweb-2.0.sh -o "$f" &&
-echo "5a3a0ce695763658d6e81096476cec4c00b7d03d5c9898f103d4de3813c4a8ea  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/3a802df8aeefe734f57336786ee4c3a13e7a673d/install-dudeweb-2.0.sh -o "$f" &&
+echo "d27f72bf4aced1cc8d877e4407b5124f032a9eb51193c7411863370e4e7e122b  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -78,3 +78,7 @@ Salva baseUrl e scarica il file .rsc come amministratore. Il file contiene il to
 ## Certificato HTTPS locale (2.9.1)
 
 Se il certificato autofirmato in /etc/ssl/certs/dudeweb.crt è valido per baseUrl, il download propone di includere la parte pubblica nello script. Verifica l’impronta SHA-256 prima di importare. Lo script richiede RouterOS con supporto per trust-store=fetch e file add. Se usi un proxy che presenta un altro certificato, deseleziona la casella e verifica la catena del proxy. Il file è destinato alla prima installazione.
+
+## Ping per dispositivo (2.10)
+
+Nella scheda dispositivo scegli l’IPv4 e la sorgente in Ping tramite. Salva per usare il container locale, una RouterBOARD registrata con token attivo o la configurazione predefinita della mappa. Le mappe in modalità eventi sospendono i ping. In Monitoraggio ICMP puoi controllare le assegnazioni. Disattivando il monitoraggio di un dispositivo si rimuove anche la sua scelta personalizzata.
