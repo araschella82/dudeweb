@@ -1,4 +1,4 @@
-# DudeWeb 2.19
+# DudeWeb 2.19.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/65e998c37bcac167bfce97a0f6003706f2c9a037/install-dudeweb-2.0.sh -o "$f" &&
-echo "0f57fc1a06af6b2ed839f2e0a9634930630cf0ee03b27593ffedaf2e21bfc6d5  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/81e8617bfb17f4a18e5028ae8dff00ed7d3a244e/install-dudeweb-2.0.sh -o "$f" &&
+echo "2e07d5ef3683828d60015b11b8af531ae51e05f123340500f9b71e8f3b19b51d  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -125,3 +125,7 @@ Apri Impostazioni cliente → Collega Dude Server, inserisci l’IPv4 del CHR e 
 L’installazione attiva sul nodo Proxmox il timer dudeweb-net@ID.timer con un servizio locale eseguito come root per quel CT. Non apre porte. Ogni 15 secondi il servizio legge la richiesta del container, valida i dati e può modificare IPv4 di net0 (eth0), gateway e DNS con pct set e riavviare il CT. Stato e configurazione precedente durante la prova sono in /var/lib/dudeweb-pve/ID.json. Il servizio è legato al MAC e va reinstallato sul nuovo nodo dopo una migrazione. Disabilitare il timer con systemctl disable --now dudeweb-net@ID.timer solo dopo la conclusione di eventuali prove.
 
 Apri Impostazioni → Rete del container. Prima di applicare verifica IP libero, sottorete, bridge e VLAN e tieni aperta la console Proxmox. Dopo il riavvio accedi dal nuovo indirizzo e conferma entro 5 minuti. Se manca la conferma il nodo tenta il ripristino, salvo interventi esterni. DHCP può assegnare un IP diverso. Per leggere l’IP usa `pct exec ID -- ip -4 addr show dev eth0`. Aggiorna baseUrl, certificato, script e autorizzazioni SFTP se necessario. Il solo aggiornamento di DudeWeb non cambia la rete.
+
+## Avvio di PHP-FPM (2.19.1)
+
+Prima installazione e aggiornamento individuano la versione PHP-FPM configurata nel sito Nginx di DudeWeb. Un override systemd ricrea /run/php prima di ogni avvio di PHP-FPM. Lo script riconosce la stessa direttiva se inserita manualmente. Verifica le configurazioni, riavvia PHP-FPM e Nginx e controlla il socket e il modulo di login con risposta HTTP 200. Se i controlli falliscono mostra i log dei servizi. Un errore di configurazione diverso dalla directory mancante richiede una diagnosi separata.
