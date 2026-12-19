@@ -1,4 +1,4 @@
-# DudeWeb 2.21.2
+# DudeWeb 2.22.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/0081862820764865245ac137620b82389613ac9d/install-dudeweb-2.0.sh -o "$f" &&
-echo "83175b896c2ab05ab538aa11e3488e742984e9605bc35f1811315e78624842a0  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/32c49fbfe56a7a71f142498d68fcf70482faf763/install-dudeweb-2.0.sh -o "$f" &&
+echo "f4c73c2329682eede053fb0fa79a16740401eadadb984181426a185045100cb0  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -156,4 +156,10 @@ La mappa aperta interroga DudeWeb ogni 3 secondi, la dashboard con mappe Dude Se
 Da Collega Dude Server scarica il file .rsc per il CHR. Contiene il token privato, il test HTTPS e, se valido e richiesto, il certificato locale da importare per fetch. Elimina il file dal CHR dopo la prova. Per un server dedicato al cliente, crea una sola notifica Execute on server con il comando globale mostrato nella pagina e riportato come commento nel file. Selezionala nelle impostazioni globali Settings → Polling → Use Notifications mantenendo le notifiche esistenti. Questa attivazione avviene nel client The Dude. Controlla eventuali eccezioni locali e il nome della sonda Ping.
 
 ## Commenti sugli avvisi ignorati · 2.21.2
-Premi Ignora avviso per aggiungere un commento facoltativo di massimo 500 caratteri. Il commento è personale e vale per la singola interruzione. Puoi modificarlo in Avvisi ignorati. Ripristina rimuove il commento insieme alla preferenza.
+Premi Ignora avviso per aggiungere un commento facoltativo di massimo 500 caratteri. Fino alla versione 2.21.2 il commento era personale. Puoi modificarlo in Avvisi ignorati. Ripristina rimuove il commento insieme alla preferenza.
+
+## Avvisi condivisi ed esclusioni · 2.22.0
+
+Gli avvisi ignorati e i commenti, inclusi quelli precedenti, diventano visibili a tutti gli utenti autorizzati per il cliente. La data e l’ora sono disponibili per le nuove azioni. Per quelle precedenti viene usato il nome attuale dell’account se disponibile. Ogni autore può modificare il proprio commento. L’autore o l’amministratore può ripristinare l’avviso per tutti. Quando coesistono più commenti storici sullo stesso avviso il ripristino è riservato all’amministratore.
+
+Nella scheda dispositivo l’amministratore può selezionare **Escludi dagli avvisi della dashboard** e salvare la preferenza. L’esclusione interessa quel dispositivo sulla mappa scelta e resta attiva fino alla disattivazione. Monitoraggio e storico proseguono.
