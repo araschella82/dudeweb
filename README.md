@@ -1,4 +1,4 @@
-# DudeWeb 2.19.1
+# DudeWeb 2.19.2
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/81e8617bfb17f4a18e5028ae8dff00ed7d3a244e/install-dudeweb-2.0.sh -o "$f" &&
-echo "2e07d5ef3683828d60015b11b8af531ae51e05f123340500f9b71e8f3b19b51d  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/5d80d2da1e2cb0802ab80107d6ede01eebb17a43/install-dudeweb-2.0.sh -o "$f" &&
+echo "e753dc2c1e1bf0e83b6c1c4ea75ffb0c2b49b2f38c7bc5103dc2eb9a9e9cf4e9  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -129,3 +129,6 @@ Apri Impostazioni → Rete del container. Prima di applicare verifica IP libero,
 ## Avvio di PHP-FPM (2.19.1)
 
 Prima installazione e aggiornamento individuano la versione PHP-FPM configurata nel sito Nginx di DudeWeb. Un override systemd ricrea /run/php prima di ogni avvio di PHP-FPM. Lo script riconosce la stessa direttiva se inserita manualmente. Verifica le configurazioni, riavvia PHP-FPM e Nginx e controlla il socket e il modulo di login con risposta HTTP 200. Se i controlli falliscono mostra i log dei servizi. Un errore di configurazione diverso dalla directory mancante richiede una diagnosi separata.
+
+## MariaDB in 2.19.2
+Installazione e aggiornamento configurano systemd per ricreare `/run/mysqld` a ogni avvio di MariaDB. Lo script avvia il servizio se fermo e verifica la connessione SQL prima del backup di aggiornamento.
