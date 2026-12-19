@@ -1,4 +1,4 @@
-# DudeWeb 2.14
+# DudeWeb 2.15
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/f5f1fcb6968951f02aa3ca4f286f067cb06ad40d/install-dudeweb-2.0.sh -o "$f" &&
-echo "545092e831d13e7213f616f66b5ba12ccea7abee59673f92c2a6be3c15ad40af  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/4f3e332c657f996bcfa10c7397fc273cfbcc0cf0/install-dudeweb-2.0.sh -o "$f" &&
+echo "40f33923632c1eb1f2acdf983068692a23414e32618a05f3dc0911dd93991127  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -98,3 +98,7 @@ In Impostazioni → Monitoraggio ICMP imposta da 1 a 10 ping per test e da 30 a 
 Nella scheda dispositivo lascia vuoto il numero di ping o l’intervallo per ereditare il corrispondente valore generale. Usa valori generali ripristina entrambi i campi. Conferma con Salva ping. Gli script 2.13 sono compatibili. Il server raggruppa i test con lo stesso numero di ping, quindi il tempo di attesa effettivo può aumentare.
 
 Se il certificato pubblico locale è esportabile ma presenta avvisi, controlla l’impronta e seleziona Includi comunque il certificato locale per Fetch solo se lo riconosci. La verifica HTTPS resta attiva. Includere il certificato non ne corregge la scadenza o i nomi.
+
+## Certificato HTTPS locale (2.15)
+
+Salva baseUrl in Impostazioni generali. In Certificato HTTPS locale verifica il nome DNS o IP, apri Rigenera certificato HTTPS e conferma. Il servizio locale dudeweb-tls.socket genera una nuova chiave e un certificato autofirmato di 365 giorni valido solo per quel nome o IP. Conserva la coppia precedente in /var/lib/dudeweb-tls, ricarica Nginx e controlla la connessione locale e l’impronta, con tentativo di ripristino in caso di errore. Verifica la nuova impronta e aggiorna browser e RouterBOARD che si fidavano del vecchio certificato. Il certificato del proxy esterno resta invariato.
