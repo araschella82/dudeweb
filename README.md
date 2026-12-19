@@ -1,4 +1,4 @@
-# DudeWeb 2.28.0
+# DudeWeb 2.29.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/14084f435fef35db8772aed6a5c447c6c558c496/install-dudeweb-2.0.sh -o "$f" &&
-echo "e2d17d3a0eae26fa7f0481f05dedf8f2830f2a8d8ce82bf0c2a509e134961ddd  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/77c13bbcbaa67b60402bb33e1c7de7ed068c39a0/install-dudeweb-2.0.sh -o "$f" &&
+echo "6246a93041931e75a166c8fb9a84f61157de27f47adf56d5006ea39c939d73ed  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -192,6 +192,10 @@ In **Guasti di zona** gli offline sono raggruppati per località e distinti tra 
 
 ## WinBox integrato
 
-Dopo l’aggiornamento alla 2.28.0 esegui `bash "$f" --winbox 124` sul nodo con lo stesso script verificato, sostituendo 124 con il tuo CT. Il modulo scarica [WinBox Linux 4.5](https://mikrotik.com/download/winbox), verifica SHA-256 e prova l’avvio in isolamento. Richiede amd64 e namespace utente e rete disponibili per bubblewrap. Se il test fallisce, controlla il messaggio prima di usare WinBox.
+Dopo l’aggiornamento alla 2.29.0 esegui `bash "$f" --winbox 124` sul nodo con lo stesso script verificato, sostituendo 124 con il tuo CT. Il modulo scarica [WinBox Linux 4.5](https://mikrotik.com/download/winbox), verifica SHA-256 e prova l’avvio in isolamento. Richiede amd64 e namespace utente e rete disponibili per bubblewrap. Se il test fallisce, controlla il messaggio prima di usare WinBox.
 
 Come amministratore apri **Dispositivo → Management → WinBox integrato**. Il CT deve raggiungere l’IPv4 selezionato e la porta configurata (predefinita 8291). Verifica la destinazione nell’intestazione. Dentro WinBox usa sempre `127.0.0.1:8291` in Connect To. Apri **Management → Credenziali WinBox**, inserisci utente e password e premi **Salva accesso WinBox**. Lo stesso menu permette sostituzione ed eliminazione. Le credenziali sono cifrate per dispositivo, indirizzo IPv4 e porta WinBox. WebFig resta indipendente e le sue credenziali non vengono copiate. Alla prima apertura dopo l’aggiornamento occorre salvare i dati WinBox. Se il metodo di accessibilità fallisce, DudeWeb cerca il modulo WinBox 4.5 sul display privato e controlla con testo fittizio che il campo mascheri i caratteri. Lo stato in alto indica se il comando di accesso è stato inviato. Il test locale prova il modulo con credenziali fittizie senza contattare il router. Se il modulo non viene riconosciuto o manca la configurazione, accedi manualmente. Usa DudeWeb su HTTPS fidato. La sessione usa un profilo temporaneo e il display privato. È ammessa una sola sessione alla volta per CT, per un massimo di un’ora e cinque minuti di inattività. Premi Chiudi al termine.
+
+## Importazione da DudeWeb Map Extractor per Windows
+
+In Impostazioni cliente → Importa da The Dude, seleziona un file .dwmap (DWMAP1) e l’origine del monitoraggio. Si crea una mappa separata con nodi IPv4, ritagli delle icone e collegamenti. Vista originale apre l’intera immagine statica, disponibile agli utenti del cliente. Rimuovi i dati riservati prima della cattura e verifica le proposte OCR e i collegamenti prima di attivare il monitoraggio. Il file non trasferisce servizi o storico.
