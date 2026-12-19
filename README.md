@@ -1,4 +1,4 @@
-# DudeWeb 2.3
+# DudeWeb 2.4
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/f6df74c8fc8492879dd23b1cd2c10d51aa2df384/install-dudeweb-2.0.sh -o "$f" &&
-echo "4957c2d005a006fcab9952ab1d7092c3e246e95016cf13f277aa5c6b31b9d578  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/55ae4f84fe54f0a9b88ae5b14208d5b9a733b79c/install-dudeweb-2.0.sh -o "$f" &&
+echo "9682a050176b594a2d404d200f476a778bf665e98d026eb4f5a27757b3db88de  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -46,3 +46,7 @@ Gli amministratori aprono **+ Nuovo cliente** dal menu della dashboard. Il riepi
 ## Navigazione 2.3
 
 Clicca sul nome del cliente per aprire la prima mappa in ordine alfabetico. Clicca sul nome o sull’IP di un dispositivo offline per aprire la sua mappa con lo zoom centrato sul dispositivo. **Adatta** ripristina la vista completa.
+
+## Impostazioni cliente 2.4
+
+Gli amministratori possono aprire **Impostazioni** dalla scheda cliente o dal titolo della mappa. Qui si creano e importano mappe e si conferma la rimozione della singola mappa. **Gestione cliente** contiene la conferma separata per rimuovere l’intero cliente. L’aggiunta di dispositivi resta sulla mappa manuale.
