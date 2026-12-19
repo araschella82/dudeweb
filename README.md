@@ -1,4 +1,4 @@
-# DudeWeb 2.2
+# DudeWeb 2.3
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/93827cdac13aea8ff37a359cdc2e307675910153/install-dudeweb-2.0.sh -o "$f" &&
-echo "c5672db510afee3c32feeb803df670251d3a50b07799cdac7389f19165250097  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/f6df74c8fc8492879dd23b1cd2c10d51aa2df384/install-dudeweb-2.0.sh -o "$f" &&
+echo "4957c2d005a006fcab9952ab1d7092c3e246e95016cf13f277aa5c6b31b9d578  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -42,3 +42,7 @@ Il nome del file di installazione rimane invariato. La pagina Clienti mostra gli
 ## Dashboard 2.2
 
 Gli amministratori aprono **+ Nuovo cliente** dal menu della dashboard. Il riepilogo offline raggruppa le interruzioni su tutte le mappe autorizzate. **Ignora avviso** nasconde la singola interruzione per il proprio account. Per rivederla apri **Avvisi ignorati** e scegli **Ripristina**. Una nuova interruzione dopo il ripristino viene segnalata nuovamente. Il monitoraggio continua.
+
+## Navigazione 2.3
+
+Clicca sul nome del cliente per aprire la prima mappa in ordine alfabetico. Clicca sul nome o sull’IP di un dispositivo offline per aprire la sua mappa con lo zoom centrato sul dispositivo. **Adatta** ripristina la vista completa.
