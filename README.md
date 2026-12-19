@@ -1,4 +1,4 @@
-# DudeWeb 2.21.0
+# DudeWeb 2.21.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/00c750eac1d41af8ad4c0ccaaef057b913b47c68/install-dudeweb-2.0.sh -o "$f" &&
-echo "b05c2906cfaf604c0cb8c64e3f871262303926cfdfe5b8a60b11d22bd2da5dcd  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/39cd2edada39558769848c659dd6e38b409a556a/install-dudeweb-2.0.sh -o "$f" &&
+echo "9fa3afd58d59f8b9b6ed1bf5e13a4f81610bff3db0bdd0b31afaa1032730e86c  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -150,3 +150,7 @@ La dashboard amministrativa mostra il contatto di ogni RouterBOARD e l’ultima 
 Attiva Dude Server sulle mappe collegate e configura baseUrl HTTPS. In Collega Dude Server genera i comandi e conserva il token privato. Verifica TEST OK dal CHR. Nel client The Dude crea la notifica Execute on server con il secondo comando e attivala per i passaggi a up e down dei servizi Ping. Dopo il primo evento verificato scegli Ogni giorno e salva la frequenza SFTP. Il comando usa la preferenza di verifica TLS generale.
 
 La mappa aperta interroga DudeWeb ogni 3 secondi, la dashboard con mappe Dude Server ogni 5 secondi al massimo come intervallo configurato. La rilevazione dipende dai tempi di The Dude. Lo stesso IPv4 principale può comparire su più mappe dello stesso cliente per lo stesso ID dispositivo. Gli IP ambigui vengono rifiutati. Un evento perso può lasciare uno stato errato fino alla prossima sincronizzazione. La revoca elimina gli stati live e ripristina la lettura SFTP.
+
+## Notifica globale · 2.21.1
+
+Da Collega Dude Server scarica il file .rsc per il CHR. Contiene il token privato, il test HTTPS e, se valido e richiesto, il certificato locale da importare per fetch. Elimina il file dal CHR dopo la prova. Per un server dedicato al cliente, crea una sola notifica Execute on server con il comando globale mostrato nella pagina e riportato come commento nel file. Selezionala nelle impostazioni globali Settings → Polling → Use Notifications mantenendo le notifiche esistenti. Questa attivazione avviene nel client The Dude. Controlla eventuali eccezioni locali e il nome della sonda Ping.
