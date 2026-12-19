@@ -1,4 +1,4 @@
-# DudeWeb 2.18
+# DudeWeb 2.19
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/783b4fd878785f9e4fc1cd19d310fa068c3c0758/install-dudeweb-2.0.sh -o "$f" &&
-echo "41d313e4f899e8213ee18aaa69b9d418afc7f79a5440bcd5a7e303c72b9b55ed  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/65e998c37bcac167bfce97a0f6003706f2c9a037/install-dudeweb-2.0.sh -o "$f" &&
+echo "0f57fc1a06af6b2ed839f2e0a9634930630cf0ee03b27593ffedaf2e21bfc6d5  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -119,3 +119,9 @@ Apri le impostazioni del cliente e scegli Collega Dude Server. Un amministratore
 ## Configurazione SFTP RouterOS (2.18)
 
 Apri Impostazioni cliente → Collega Dude Server, inserisci l’IPv4 del CHR e premi Rileva impronta SSH. Confronta il valore con host-key-fingerprint in /ip ssh print sul router. Verifica l’IPv4 sorgente di DudeWeb visto dal CHR e scarica il file .rsc. Il file richiede il supporto RouterOS per host-key-fingerprint e creazione file. Verifica l’impronta, crea un nuovo utente con permessi ssh,read limitato all’indirizzo indicato e importa la chiave pubblica. Il permesso read permette anche di leggere la configurazione. Il file contiene una password casuale, quindi cancellalo dopo l’importazione. Non sostituisce utenti esistenti. Dopo aver verificato il messaggio di conferma, seleziona Leggi dude.db e mostra anteprima. [Manuale SSH di MikroTik](https://manual.mikrotik.com/docs/management-tools/ssh/)
+
+## Rete del container (2.19)
+
+L’installazione attiva sul nodo Proxmox il timer dudeweb-net@ID.timer con un servizio locale eseguito come root per quel CT. Non apre porte. Ogni 15 secondi il servizio legge la richiesta del container, valida i dati e può modificare IPv4 di net0 (eth0), gateway e DNS con pct set e riavviare il CT. Stato e configurazione precedente durante la prova sono in /var/lib/dudeweb-pve/ID.json. Il servizio è legato al MAC e va reinstallato sul nuovo nodo dopo una migrazione. Disabilitare il timer con systemctl disable --now dudeweb-net@ID.timer solo dopo la conclusione di eventuali prove.
+
+Apri Impostazioni → Rete del container. Prima di applicare verifica IP libero, sottorete, bridge e VLAN e tieni aperta la console Proxmox. Dopo il riavvio accedi dal nuovo indirizzo e conferma entro 5 minuti. Se manca la conferma il nodo tenta il ripristino, salvo interventi esterni. DHCP può assegnare un IP diverso. Per leggere l’IP usa `pct exec ID -- ip -4 addr show dev eth0`. Aggiorna baseUrl, certificato, script e autorizzazioni SFTP se necessario. Il solo aggiornamento di DudeWeb non cambia la rete.
