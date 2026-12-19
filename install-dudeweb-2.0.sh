@@ -1,5 +1,6 @@
 #!/bin/bash
 set -Eeuo pipefail
+export LC_ALL=C
 umask 022
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/app.tgz" "$tmp/setup.sh"; rmdir "$tmp"' EXIT
@@ -1643,6 +1644,64 @@ echo "208db5e0410b85ae80cdd5750703e414d524148ff90d08258599d2cf11124348  $tmp/app
 if [[ ${1:-} == --check ]]; then tar tzf "$tmp/app.tgz"; exit 0; fi
 [[ $EUID == 0 && -d /etc/pve ]] || { echo "Avvia come root sul nodo Proxmox VE."; exit 1; }
 for cmd in pct pveam pvesm pvesh ip; do command -v "$cmd" >/dev/null; done
+if [[ ${1:-} == --repair ]]; then
+  id=${2:-}
+  [[ $id =~ ^[1-9][0-9]{2,8}$ ]] || exit 1
+  pct status "$id" | grep -q 'status: running' || { echo "CT $id non attivo";exit 1; }
+  pct exec "$id" -- test -f /var/www/dudeweb/local.php
+  cat > "$tmp/setup.sh" <<'REPAIR'
+#!/bin/bash
+set -Eeuo pipefail
+export LC_ALL=C
+cd /var/www/dudeweb
+test -f dw-config.php && test -f local.php && test -f /etc/systemd/system/dudeweb-local.service || { echo "Installazione DudeWeb incompleta o CT errato"; exit 1; }
+grep -Fxq 'ExecStart=/usr/bin/php /var/www/dudeweb/local.php' /etc/systemd/system/dudeweb-local.service
+install -d -m 755 /etc/systemd/system/dudeweb-local.service.d
+# Only grant raw socket access to the scheduled worker, never PHP-FPM.
+if ! runuser -u www-data -- /usr/bin/php local.php test >/dev/null 2>&1; then
+  if ! id dudeweb-icmp >/dev/null 2>&1; then
+    useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin dudeweb-icmp
+  fi
+  test "$(id -u dudeweb-icmp)" != 0
+  cat >/etc/systemd/system/dudeweb-local.service.d/20-icmp.conf <<'UNIT'
+[Service]
+User=dudeweb-icmp
+Group=www-data
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+UNIT
+  chmod 644 /etc/systemd/system/dudeweb-local.service.d/20-icmp.conf
+fi
+# Test through the actual service and its effective permissions.
+install -d -m 755 /run/systemd/system/dudeweb-local.service.d
+testfile=/run/systemd/system/dudeweb-local.service.d/90-dudeweb-check.conf
+printf '%s\n' '[Service]' 'ExecStartPre=/usr/bin/php /var/www/dudeweb/local.php test' > "$testfile"
+chmod 644 "$testfile"
+systemctl daemon-reload
+if ! systemctl start dudeweb-local.service; then
+  journalctl -u dudeweb-local.service -n 25 --no-pager
+  echo 'Verifica servizio fallita. Non ricreare il CT.'
+  exit 1
+fi
+rm -f "$testfile"
+systemctl daemon-reload
+systemctl enable --now dudeweb-local.timer
+systemctl is-active dudeweb-local.timer
+curl -kfSs https://127.0.0.1/login.php | grep -q 'Accedi'
+echo 'Ping locale e pagina di accesso verificati.'
+
+ip4=$(ip -4 -o addr show dev eth0 scope global | awk 'NR==1{split($4,a,"/");print a[1]}')
+echo "DudeWeb 2.0 https://$ip4/   Utente admin"
+openssl x509 -in /etc/ssl/certs/dudeweb.crt -noout -fingerprint -sha256
+REPAIR
+  pct push "$id" "$tmp/setup.sh" /root/dudeweb-repair-icmp.sh
+  pct exec "$id" -- bash /root/dudeweb-repair-icmp.sh
+  pct set "$id" --onboot 1
+  echo "Password iniziale: pct exec $id -- cat /root/dudeweb-password"
+  exit 0
+fi
+[[ $# == 0 ]] || { echo 'Uso: bash install-dudeweb-2.0.sh [--check | --repair ID]';exit 1; }
 id=$(pvesh get /cluster/nextid)
 [[ $id =~ ^[1-9][0-9]{2,8}$ ]]
 # Never reuse a residual LXC directory from an interrupted creation.
@@ -1816,10 +1875,47 @@ AccuracySec=1s
 WantedBy=timers.target
 UNIT
 chmod 644 /etc/systemd/system/dudeweb-local.*
+#!/bin/bash
+set -Eeuo pipefail
+export LC_ALL=C
+cd /var/www/dudeweb
+test -f dw-config.php && test -f local.php && test -f /etc/systemd/system/dudeweb-local.service || { echo "Installazione DudeWeb incompleta o CT errato"; exit 1; }
+grep -Fxq 'ExecStart=/usr/bin/php /var/www/dudeweb/local.php' /etc/systemd/system/dudeweb-local.service
+install -d -m 755 /etc/systemd/system/dudeweb-local.service.d
+# Only grant raw socket access to the scheduled worker, never PHP-FPM.
+if ! runuser -u www-data -- /usr/bin/php local.php test >/dev/null 2>&1; then
+  if ! id dudeweb-icmp >/dev/null 2>&1; then
+    useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin dudeweb-icmp
+  fi
+  test "$(id -u dudeweb-icmp)" != 0
+  cat >/etc/systemd/system/dudeweb-local.service.d/20-icmp.conf <<'UNIT'
+[Service]
+User=dudeweb-icmp
+Group=www-data
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+UNIT
+  chmod 644 /etc/systemd/system/dudeweb-local.service.d/20-icmp.conf
+fi
+# Test through the actual service and its effective permissions.
+install -d -m 755 /run/systemd/system/dudeweb-local.service.d
+testfile=/run/systemd/system/dudeweb-local.service.d/90-dudeweb-check.conf
+printf '%s\n' '[Service]' 'ExecStartPre=/usr/bin/php /var/www/dudeweb/local.php test' > "$testfile"
+chmod 644 "$testfile"
 systemctl daemon-reload
-runuser -u www-data -- php local.php test || { echo 'Ping di prova fallito. Controlla i permessi di iputils-ping nel CT.';exit 1; }
-systemctl start dudeweb-local.service
+if ! systemctl start dudeweb-local.service; then
+  journalctl -u dudeweb-local.service -n 25 --no-pager
+  echo 'Verifica servizio fallita. Non ricreare il CT.'
+  exit 1
+fi
+rm -f "$testfile"
+systemctl daemon-reload
 systemctl enable --now dudeweb-local.timer
+systemctl is-active dudeweb-local.timer
+curl -kfSs https://127.0.0.1/login.php | grep -q 'Accedi'
+echo 'Ping locale e pagina di accesso verificati.'
+
 
 rm -f /root/dudeweb.tgz
 echo "DudeWeb 2.0 https://$ip4/   Utente admin"
