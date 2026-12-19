@@ -1,4 +1,4 @@
-# DudeWeb 2.16
+# DudeWeb 2.17
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/f3ee7d4f7c0d134e845d00f1b47a2c8a53236965/install-dudeweb-2.0.sh -o "$f" &&
-echo "8e41b9ec04b575f1666b03bf7797aaafaa6bb61815245d6a46445dd5f73dba84  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c7abcb2014107f15aad9623453eb8e63880653e4/install-dudeweb-2.0.sh -o "$f" &&
+echo "0ff33c43166c1ac153726f7d186430da113d428dc3e468cef553665783a63c8f  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -106,3 +106,12 @@ Salva baseUrl in Impostazioni generali. In Certificato HTTPS locale verifica il 
 ## Verifica HTTPS degli script RouterOS (2.16)
 
 In Impostazioni generali seleziona la modalità HTTPS e salva. La verifica è attiva per impostazione predefinita. Senza verifica, i file .rsc di monitoraggio omettono il certificato e usano check-certificate=no per entrambe le richieste. Un intermediario potrebbe intercettare il token e alterare le risposte. Per i router già configurati scarica e importa il file di aggiornamento .rsc. Il certificato del server e i comandi degli eventi The Dude restano invariati.
+
+## Collega Dude Server (2.17)
+
+Apri le impostazioni del cliente e scegli Collega Dude Server. Un amministratore può associare un server per cliente. Il container deve raggiungere il server SSH e avere almeno 2 GiB liberi. Se un timer configurato da terminale gestisce lo stesso cliente, disattivalo prima del passaggio.
+
+1. Scarica dudeweb.pub e caricalo nei Files di RouterOS. Associa la chiave a un account SFTP dedicato con accesso in lettura al database e al WAL. Per un utente già esistente chiamato dudeweb usa `/user ssh-keys import public-key-file=dudeweb.pub user=dudeweb`. [Documentazione MikroTik](https://help.mikrotik.com/docs/spaces/ROS/pages/132350014/SSH)
+2. Inserisci IPv4, porta SSH, utente, percorso assoluto di dude.db e impronta SHA256 della chiave host SSH verificata tramite un canale indipendente.
+3. Leggi l’anteprima e seleziona le mappe. Conferma le eventuali sostituzioni. Scegli aggiornamento manuale o automatico da 5 minuti a 24 ore.
+4. La lettura trasferisce due volte dude.db e dude.db-wal in una cartella temporanea, con controlli SQLite. Le copie incoerenti vengono scartate. Il trasferimento a caldo non garantisce una copia atomica. L’anteprima elaborata rimane disponibile per 30 minuti. Le sincronizzazioni aggiornano la topologia, conservando i ping compatibili. Scollegare il server mantiene le mappe.
