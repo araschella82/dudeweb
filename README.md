@@ -1,4 +1,4 @@
-# DudeWeb 2.8
+# DudeWeb 2.9
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/e90897befbb481bfeb4a5ecf08a522de6d12cdec/install-dudeweb-2.0.sh -o "$f" &&
-echo "f6e4de7de4bb50df43d40a43209c86cd24aa9ea7372a869ad9ec47d378b67c1f  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/f2681e53635a702643eb1d9f5852641ee9913d6a/install-dudeweb-2.0.sh -o "$f" &&
+echo "271bbdda4c93eee260dc480d52d94a20ca4587daf5f65ffbf61a80f084430d0c  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -53,7 +53,7 @@ Gli amministratori possono aprire **Impostazioni** dalla scheda cliente o dal ti
 
 ## Più RouterBOARD per i ping (2.5)
 
-In Impostazioni → RouterBOARD e CHR aggiungi ogni router, copia il token mostrato una sola volta e scarica il relativo script. Verifica baseUrl e imposta probeKey, importa su RouterOS e abilita il timer indicato. Assegna ogni mappa MikroTik a un solo router. Ogni router può gestire più mappe. Le assegnazioni sospendono i token precedenti per i ping della mappa finché non scegli Token originale. La revoca non trasferisce i ping ad altri router. Eventi e sincronizzazione SFTP restano separati.
+In Impostazioni → RouterBOARD e CHR aggiungi ogni router, copia il token mostrato una sola volta e scarica il relativo script. Importa il file su RouterOS. Il timer è già attivo. Assegna ogni mappa MikroTik a un solo router. Ogni router può gestire più mappe. Le assegnazioni sospendono i token precedenti per i ping della mappa finché non scegli Token originale. La revoca non trasferisce i ping ad altri router. Eventi e sincronizzazione SFTP restano separati.
 
 ## Impostazioni (2.6)
 
@@ -69,4 +69,8 @@ Il riepilogo e le schede cliente mostrano gli avvisi attivi in rosso e quelli ig
 
 ## Indirizzo HTTPS (2.8)
 
-In Impostazioni → Impostazioni generali salva l’indirizzo HTTPS raggiungibile dai router, con eventuale porta e sottocartella. DudeWeb precompila baseUrl nei nuovi script RouterOS e usa lo stesso indirizzo negli esempi degli eventi. Lascia vuoto per impostare baseUrl manualmente. Aggiorna a mano gli script già installati.
+In Impostazioni → Impostazioni generali salva l’indirizzo HTTPS raggiungibile dai router, con eventuale porta e sottocartella. DudeWeb precompila baseUrl nei nuovi script RouterOS e usa lo stesso indirizzo negli esempi degli eventi. Dalla versione 2.9 il download richiede baseUrl. Aggiorna a mano gli script già installati.
+
+## Script pronti per RouterOS (2.9)
+
+Salva baseUrl e scarica il file .rsc come amministratore. Il file contiene il token in chiaro e attiva il timer ogni 30 secondi. Proteggi il file e cancellalo dopo l’importazione. RouterOS deve riconoscere il certificato HTTPS. Per un token precedente inserisci il valore esistente al download oppure rigeneralo invalidando il precedente. I nuovi token sono cifrati con una chiave derivata dal segreto di dw-config.php. Proteggi anche i backup. Se lo script è già installato aggiorna il contenuto in System → Scripts e verifica il timer.
