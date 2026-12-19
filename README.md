@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/96ad255c14e04e15617c62adaa5f05c97d5801e6/install-dudeweb-2.0.sh -o "$f" &&
-echo "6dd0f4a75e38cea83bd1b2b6c8c5d1acc1b8f0309afe6c65e44e1b2164e1caa4  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/e0df9d9aae9ccd1cb5acd614a9d5146b06bed2e8/install-dudeweb-2.0.sh -o "$f" &&
+echo "49106fdd8407b8604827fe991d927fdd43b9334a84822aec7a673552d8e58eb3  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -27,6 +27,10 @@ I controlli sul pacchetto non sostituiscono il collaudo sul nodo Proxmox e sulla
 
 Se una precedente installazione si è interrotta al test ICMP, usa il comando sopra sostituendo l’ultima riga con `bash "$f" --repair 124` e indicando il tuo ID al posto di 124. Il CT deve essere acceso. La procedura verifica ping e login, attiva il timer e abilita l’avvio del CT con il nodo. Se necessario, limita CAP_NET_RAW al servizio dedicato.
 
-## Aggiornamento per eliminare una mappa
+## Aggiornamento del container
 
-Per un CT DudeWeb 2.0 già installato e acceso, sostituisci l’ultima riga del comando di installazione con `bash "$f" --update 124` specificando il tuo ID. Il comando salva i tre file sostituiti in `/root` nel CT. Ricarica la pagina e apri **Elimina mappa** sotto il titolo. La conferma definitiva rimuove anche i campioni e il token della mappa. Disattiva lo scheduler associato sul MikroTik.
+Per un CT DudeWeb 2.0 già installato e acceso, sostituisci l’ultima riga del comando di installazione con `bash "$f" --update 124` specificando il tuo ID. Il comando salva i cinque file sostituiti in `/root` nel CT. Ricarica la pagina e apri **Elimina mappa** sotto il titolo. La conferma definitiva rimuove anche i campioni e il token della mappa. Disattiva lo scheduler associato sul MikroTik.
+
+## Editor delle mappe manuali
+
+Trascina un dispositivo oppure usa i tasti freccia dopo averlo selezionato. Premi **Salva posizioni** prima di aggiungere altri dispositivi. Usa **Aggiungi dispositivo** per un singolo IP o **Importa qui da CSV o dude.db** per aggiungere alla mappa aperta. CSV UTF-8 con intestazione `nome;ip;collegato` e terza colonna facoltativa. Per The Dude scegli le mappe di origine. Si importa il primo IPv4 valido per dispositivo, mantenendo la disposizione relativa e i collegamenti interni riconosciuti. Lo storico non viene copiato. Gli IP duplicati vengono ignorati. Limite di 1.000 dispositivi per mappa manuale.
