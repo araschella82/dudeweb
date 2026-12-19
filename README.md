@@ -1,4 +1,4 @@
-# DudeWeb 2.4
+# DudeWeb 2.5
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/55ae4f84fe54f0a9b88ae5b14208d5b9a733b79c/install-dudeweb-2.0.sh -o "$f" &&
-echo "9682a050176b594a2d404d200f476a778bf665e98d026eb4f5a27757b3db88de  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6161340a47cafabf56dde1a6d9e80ac19b0a1f21/install-dudeweb-2.0.sh -o "$f" &&
+echo "f3ae3aa8c6c270aaa713054ff6648ff61c7928b6123c120c7cfc60c2f50e3631  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -50,3 +50,7 @@ Clicca sul nome del cliente per aprire la prima mappa in ordine alfabetico. Clic
 ## Impostazioni cliente 2.4
 
 Gli amministratori possono aprire **Impostazioni** dalla scheda cliente o dal titolo della mappa. Qui si creano e importano mappe e si conferma la rimozione della singola mappa. **Gestione cliente** contiene la conferma separata per rimuovere l’intero cliente. L’aggiunta di dispositivi resta sulla mappa manuale.
+
+## Più RouterBOARD per i ping (2.5)
+
+Nel menu amministrativo RouterBOARD aggiungi ogni router, copia il token mostrato una sola volta e scarica il relativo script. Imposta baseUrl e probeKey, importa su RouterOS e abilita il timer indicato. Assegna ogni mappa MikroTik a un solo router. Ogni router può gestire più mappe. Le assegnazioni sospendono i token precedenti per i ping della mappa finché non scegli Token originale. La revoca non trasferisce i ping ad altri router. Eventi e sincronizzazione SFTP restano separati.
