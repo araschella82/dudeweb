@@ -1,4 +1,4 @@
-# DudeWeb 2.6
+# DudeWeb 2.7
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/07dd44541e6e3fffd2b4617e1e947705bfae8e66/install-dudeweb-2.0.sh -o "$f" &&
-echo "55ba2d34d5ad2a969044d83b8cb9f1b9eeb34ab23d126833cc8d22eeac714c76  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/cf9fb4b73d4f42c0a048a7ecab157a789b0d23cd/install-dudeweb-2.0.sh -o "$f" &&
+echo "09a7c029ec632408b55f0dacde0d569bb0b25c79c73ceb4cf84590c6cfa6037a  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -58,3 +58,7 @@ Nel menu amministrativo RouterBOARD aggiungi ogni router, copia il token mostrat
 ## Impostazioni (2.6)
 
 Gli amministratori possono modificare titolo, intervallo di aggiornamento e fuso orario della dashboard per tutti. Le preferenze si applicano ricaricando la pagina. Il menu include la gestione di account, router e mappe per cliente.
+
+## Mappe manuali (2.7)
+
+Nel cliente apri Impostazioni → Mappe e scegli Modifica dispositivi e collegamenti accanto alla mappa manuale. Dopo il salvataggio si riapre la mappa.
