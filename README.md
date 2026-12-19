@@ -1,4 +1,4 @@
-# DudeWeb 2.1
+# DudeWeb 2.2
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/75738b5a77b74d44b2f9ffade056a5a7fa23fb50/install-dudeweb-2.0.sh -o "$f" &&
-echo "09bb8fc803afa01cbff7aa2d7c0b27fc7282e4a29faae20847b504336466778b  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/93827cdac13aea8ff37a359cdc2e307675910153/install-dudeweb-2.0.sh -o "$f" &&
+echo "c5672db510afee3c32feeb803df670251d3a50b07799cdac7389f19165250097  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -38,3 +38,7 @@ Trascina un dispositivo oppure usa i tasti freccia dopo averlo selezionato. Prem
 ## Funzioni ripristinate nella 2.1
 
 Il nome del file di installazione rimane invariato. La pagina Clienti mostra gli apparati offline e la durata. Gestione account permette di creare utenti in lettura per cliente. Seleziona un dispositivo e premi Apri scheda per storico, Management e WinBox (richiede il launcher Windows). Nella pagina Monitoraggio ICMP delle mappe MikroTik trovi notifiche The Dude e token globale. Il ping globale esclude le mappe locali, quelle con token dedicato e quelle in modalità eventi. Per importare lo stato iniziale seleziona mappe MikroTik con servizio Ping. Quando attivi gli eventi, i ping della mappa vengono sospesi.
+
+## Dashboard 2.2
+
+Gli amministratori aprono **+ Nuovo cliente** dal menu della dashboard. Il riepilogo offline raggruppa le interruzioni su tutte le mappe autorizzate. **Ignora avviso** nasconde la singola interruzione per il proprio account. Per rivederla apri **Avvisi ignorati** e scegli **Ripristina**. Una nuova interruzione dopo il ripristino viene segnalata nuovamente. Il monitoraggio continua.
