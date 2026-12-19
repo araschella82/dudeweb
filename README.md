@@ -1,4 +1,4 @@
-# DudeWeb 2.19.3
+# DudeWeb 2.20.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/ae36399d9b82715671123ca8059ac3556cae9dc1/install-dudeweb-2.0.sh -o "$f" &&
-echo "6f23110ee09caf91b882b3d648ba71b288e4f53a76c6dae87cda196324993187  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/99fe744bddf07b991e4e4de91377a7d6a0c1f65b/install-dudeweb-2.0.sh -o "$f" &&
+echo "e5308215266fd8b1619e3dc8445d37701ab3fcfcc6a8ca43fd926326b2ece04e  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -135,3 +135,9 @@ Installazione e aggiornamento configurano systemd per ricreare `/run/mysqld` a o
 
 ## SFTP in 2.19.3
 Il generatore accetta impronte SSH SHA256 con o senza il carattere `=` finale di RouterOS. Dopo l’aggiornamento scarica nuovamente il file `.rsc` da Collega Dude Server.
+
+## Stati Dude Server via SFTP in 2.20.0
+
+Nelle impostazioni cliente apri **Collega Dude Server**. Seleziona la frequenza e premi **Attiva Dude Server su tutte le mappe collegate** per avviare subito una lettura. Per una sola mappa usa **Monitoraggio → Usa Dude Server via SFTP** e configura la frequenza nella pagina del server. Per tornare ai ping usa **Ripristina ping della mappa**. Le mappe esistenti conservano la modalità precedente fino alla selezione.
+
+DudeWeb legge il servizio Ping M2 e verifica le interruzioni aperte in dude.db a ogni sincronizzazione. I dispositivi IPv4 senza uno stato Ping univoco e coerente rimangono senza dati. La modalità sospende sia i ping locali sia quelli delegati da DudeWeb alle RouterBOARD, incluse le eccezioni per dispositivo. Altre mappe con gli stessi IP possono continuare a monitorarli. Lo scollegamento lascia sospesi i ping. Gli stati scadono dopo due intervalli più cinque minuti, con un minimo di quindici minuti anche in modalità manuale. La freschezza indica l'ultima lettura del database. Ogni sincronizzazione trasferisce due volte database e WAL, quindi valuta il traffico prima di scegliere la frequenza.
