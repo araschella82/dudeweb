@@ -1,4 +1,4 @@
-# DudeWeb 2.27.1
+# DudeWeb 2.27.2
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/72bd2810c07831acae05934ad79d4eb0c60de821/install-dudeweb-2.0.sh -o "$f" &&
-echo "b77757b5d9ed19e12d34857c872106f133b4e6ca5af18056cc45f09e5dedb42a  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/50be0e0c7613776a19aecd27344eb9a9134da48f/install-dudeweb-2.0.sh -o "$f" &&
+echo "321ac2dc02a633158c22e1a6c0973258f5f38808d29a8dbab941426038758d3a  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -192,6 +192,6 @@ In **Guasti di zona** gli offline sono raggruppati per località e distinti tra 
 
 ## WinBox integrato
 
-Dopo l’aggiornamento alla 2.27.1 esegui `bash "$f" --winbox 124` sul nodo con lo stesso script verificato, sostituendo 124 con il tuo CT. Il modulo scarica [WinBox Linux 4.5](https://mikrotik.com/download/winbox), verifica SHA-256 e prova l’avvio in isolamento. Richiede amd64 e namespace utente e rete disponibili per bubblewrap. Se il test fallisce, controlla il messaggio prima di usare WinBox.
+Dopo l’aggiornamento alla 2.27.2 esegui `bash "$f" --winbox 124` sul nodo con lo stesso script verificato, sostituendo 124 con il tuo CT. Il modulo scarica [WinBox Linux 4.5](https://mikrotik.com/download/winbox), verifica SHA-256 e prova l’avvio in isolamento. Richiede amd64 e namespace utente e rete disponibili per bubblewrap. Se il test fallisce, controlla il messaggio prima di usare WinBox.
 
 Come amministratore apri **Dispositivo → Management → WinBox integrato**. Il CT deve raggiungere l’IPv4 selezionato e la porta configurata (predefinita 8291). Verifica la destinazione nell’intestazione. Dentro WinBox usa sempre `127.0.0.1:8291` in Connect To. WinBox tenta di usare le credenziali WebFig salvate per quel dispositivo, IP, protocollo e porta web. La porta WinBox resta separata. Il test locale prova il modulo con credenziali fittizie senza contattare il router. Se il modulo non viene riconosciuto o manca la configurazione, accedi manualmente. Usa DudeWeb su HTTPS fidato. La sessione usa un profilo temporaneo e il display privato. È ammessa una sola sessione alla volta per CT, per un massimo di un’ora e cinque minuti di inattività. Premi Chiudi al termine.
