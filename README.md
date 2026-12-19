@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/9829872b575afb3f7346cd92f8f1513a34961eae/install-dudeweb-2.0.sh -o "$f" &&
-echo "916900a91e8cd4e6135b5d097c336ba14d788e80cc902a91638e553d5000b044  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/dd730ebe9c643f1c179aaa51b6e36c8070081c4f/install-dudeweb-2.0.sh -o "$f" &&
+echo "16e4062f4dab4cc77312829a5a1ce1db451b4f75608acf0e7534616efe3caa23  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -22,3 +22,7 @@ Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certific
 Crea un cliente e una mappa. Seleziona gli IP autorizzati in **Monitoraggio ICMP**. Per la modalità MikroTik scarica lo script della singola mappa e configura il token e un certificato HTTPS riconosciuto dal router.
 
 I controlli sul pacchetto non sostituiscono il collaudo sul nodo Proxmox e sulla propria versione di RouterOS.
+
+## Ripristino del ping
+
+Se una precedente installazione si è interrotta al test ICMP, usa il comando sopra sostituendo l’ultima riga con `bash "$f" --repair 124` e indicando il tuo ID al posto di 124. Il CT deve essere acceso. La procedura verifica ping e login, attiva il timer e abilita l’avvio del CT con il nodo. Se necessario, limita CAP_NET_RAW al servizio dedicato.
