@@ -1,4 +1,4 @@
-# DudeWeb 2.17
+# DudeWeb 2.18
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c7abcb2014107f15aad9623453eb8e63880653e4/install-dudeweb-2.0.sh -o "$f" &&
-echo "0ff33c43166c1ac153726f7d186430da113d428dc3e468cef553665783a63c8f  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/783b4fd878785f9e4fc1cd19d310fa068c3c0758/install-dudeweb-2.0.sh -o "$f" &&
+echo "41d313e4f899e8213ee18aaa69b9d418afc7f79a5440bcd5a7e303c72b9b55ed  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -115,3 +115,7 @@ Apri le impostazioni del cliente e scegli Collega Dude Server. Un amministratore
 2. Inserisci IPv4, porta SSH, utente, percorso assoluto di dude.db e impronta SHA256 della chiave host SSH verificata tramite un canale indipendente.
 3. Leggi l’anteprima e seleziona le mappe. Conferma le eventuali sostituzioni. Scegli aggiornamento manuale o automatico da 5 minuti a 24 ore.
 4. La lettura trasferisce due volte dude.db e dude.db-wal in una cartella temporanea, con controlli SQLite. Le copie incoerenti vengono scartate. Il trasferimento a caldo non garantisce una copia atomica. L’anteprima elaborata rimane disponibile per 30 minuti. Le sincronizzazioni aggiornano la topologia, conservando i ping compatibili. Scollegare il server mantiene le mappe.
+
+## Configurazione SFTP RouterOS (2.18)
+
+Apri Impostazioni cliente → Collega Dude Server, inserisci l’IPv4 del CHR e premi Rileva impronta SSH. Confronta il valore con host-key-fingerprint in /ip ssh print sul router. Verifica l’IPv4 sorgente di DudeWeb visto dal CHR e scarica il file .rsc. Il file richiede il supporto RouterOS per host-key-fingerprint e creazione file. Verifica l’impronta, crea un nuovo utente con permessi ssh,read limitato all’indirizzo indicato e importa la chiave pubblica. Il permesso read permette anche di leggere la configurazione. Il file contiene una password casuale, quindi cancellalo dopo l’importazione. Non sostituisce utenti esistenti. Dopo aver verificato il messaggio di conferma, seleziona Leggi dude.db e mostra anteprima. [Manuale SSH di MikroTik](https://manual.mikrotik.com/docs/management-tools/ssh/)
