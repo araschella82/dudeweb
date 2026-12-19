@@ -1,4 +1,4 @@
-# DudeWeb 2.24.1
+# DudeWeb 2.25.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/885e0f587fb202b8b0651bea21dd04192e408250/install-dudeweb-2.0.sh -o "$f" &&
-echo "1420975dc60e51dbc7451f024ca2daf3c6fa6045f09c2e1f43b721fe6887a73e  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c864ac878336115a64f9f498187e2147ec5ddbd5/install-dudeweb-2.0.sh -o "$f" &&
+echo "08026051b24d50c517267a5bfa21f9ccd825f2657e6d87145afd3a648ee49cfe  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -178,3 +178,6 @@ I dati sono cifrati con una chiave derivata dal segreto di configurazione e vinc
 
 ## WebFig HTTP · 2.24.1
 Seleziona HTTP e la porta del servizio www nella scheda dispositivo. Salva separatamente le credenziali HTTP. Apri WebFig mostra IP e porta e chiede conferma a ogni apertura. Il collegamento HTTP tra il container e il dispositivo non è cifrato. Preferisci HTTPS. La selezione HTTP non riutilizza le credenziali salvate per HTTPS.
+
+## Scheda Management · 2.25.0
+Apri la scheda dispositivo e seleziona Management come amministratore. Oltre a WebFig, browser remoto e WinBox, puoi aggiungere, modificare o eliminare collegamenti a uno degli IPv4 del dispositivo. Per HTTP e HTTPS indica anche un eventuale percorso come `/status`. I collegamenti aggiuntivi usano la rete del PC. SSH e SFTP richiedono un programma associato. Desktop remoto scarica un file `.rdp` senza password. Non inserire segreti nei percorsi.
