@@ -1,4 +1,4 @@
-# DudeWeb 2.0
+# DudeWeb 2.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/e0df9d9aae9ccd1cb5acd614a9d5146b06bed2e8/install-dudeweb-2.0.sh -o "$f" &&
-echo "49106fdd8407b8604827fe991d927fdd43b9334a84822aec7a673552d8e58eb3  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/75738b5a77b74d44b2f9ffade056a5a7fa23fb50/install-dudeweb-2.0.sh -o "$f" &&
+echo "09bb8fc803afa01cbff7aa2d7c0b27fc7282e4a29faae20847b504336466778b  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -29,8 +29,12 @@ Se una precedente installazione si è interrotta al test ICMP, usa il comando so
 
 ## Aggiornamento del container
 
-Per un CT DudeWeb 2.0 già installato e acceso, sostituisci l’ultima riga del comando di installazione con `bash "$f" --update 124` specificando il tuo ID. Il comando salva i cinque file sostituiti in `/root` nel CT. Ricarica la pagina e apri **Elimina mappa** sotto il titolo. La conferma definitiva rimuove anche i campioni e il token della mappa. Disattiva lo scheduler associato sul MikroTik.
+Per un CT DudeWeb 2.0 già installato e acceso, sostituisci l’ultima riga del comando di installazione con `bash "$f" --update 124` specificando il tuo ID. Il comando salva database, applicazione e configurazione Nginx in `/root` nel CT. Ricarica la pagina e apri **Elimina mappa** sotto il titolo. La conferma definitiva rimuove anche i campioni e il token della mappa. Disattiva lo scheduler associato sul MikroTik.
 
 ## Editor delle mappe manuali
 
 Trascina un dispositivo oppure usa i tasti freccia dopo averlo selezionato. Premi **Salva posizioni** prima di aggiungere altri dispositivi. Usa **Aggiungi dispositivo** per un singolo IP o **Importa qui da CSV o dude.db** per aggiungere alla mappa aperta. CSV UTF-8 con intestazione `nome;ip;collegato` e terza colonna facoltativa. Per The Dude scegli le mappe di origine. Si importa il primo IPv4 valido per dispositivo, mantenendo la disposizione relativa e i collegamenti interni riconosciuti. Lo storico non viene copiato. Gli IP duplicati vengono ignorati. Limite di 1.000 dispositivi per mappa manuale.
+
+## Funzioni ripristinate nella 2.1
+
+Il nome del file di installazione rimane invariato. La pagina Clienti mostra gli apparati offline e la durata. Gestione account permette di creare utenti in lettura per cliente. Seleziona un dispositivo e premi Apri scheda per storico, Management e WinBox (richiede il launcher Windows). Nella pagina Monitoraggio ICMP delle mappe MikroTik trovi notifiche The Dude e token globale. Il ping globale esclude le mappe locali, quelle con token dedicato e quelle in modalità eventi. Per importare lo stato iniziale seleziona mappe MikroTik con servizio Ping. Quando attivi gli eventi, i ping della mappa vengono sospesi.
