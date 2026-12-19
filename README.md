@@ -1,4 +1,4 @@
-# DudeWeb 2.10
+# DudeWeb 2.11
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/3a802df8aeefe734f57336786ee4c3a13e7a673d/install-dudeweb-2.0.sh -o "$f" &&
-echo "d27f72bf4aced1cc8d877e4407b5124f032a9eb51193c7411863370e4e7e122b  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/af8c044cbeb3cf3f4c18f9f3e27dc9968e03713f/install-dudeweb-2.0.sh -o "$f" &&
+echo "b76fd7400c96817cddcd2b16f01a5879c79a2dd3a2a3a5e71e12512270218755  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -82,3 +82,7 @@ Se il certificato autofirmato in /etc/ssl/certs/dudeweb.crt è valido per baseUr
 ## Ping per dispositivo (2.10)
 
 Nella scheda dispositivo scegli l’IPv4 e la sorgente in Ping tramite. Salva per usare il container locale, una RouterBOARD registrata con token attivo o la configurazione predefinita della mappa. Le mappe in modalità eventi sospendono i ping. In Monitoraggio ICMP puoi controllare le assegnazioni. Disattivando il monitoraggio di un dispositivo si rimuove anche la sua scelta personalizzata.
+
+## Monitoraggio RouterBOARD (2.11)
+
+La dashboard amministrativa e Impostazioni → RouterBOARD e CHR mostrano stato, ultimo contatto e dispositivi assegnati ai ping. Dopo 90 secondi senza contatti il router risulta in ritardo, dopo 180 disconnesso. Per ricevere versione RouterOS, CPU, RAM e uptime dai router già registrati scegli Scarica aggiornamento .rsc per ciascuno e importa il file sul router corrispondente. Sostituisce il codice di DWRouter con il relativo ID, incluse eventuali personalizzazioni, e conserva il timer. Rimuovi il file contenente il token dopo l’importazione. Gli script precedenti continuano a gestire i ping. In Gestione account le caselle sono allineate ai nomi dei clienti.
