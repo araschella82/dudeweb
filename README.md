@@ -1,4 +1,4 @@
-# DudeWeb 2.24.0
+# DudeWeb 2.24.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c7be9e62f463908ea360f8cd54ff6b241bb96fb3/install-dudeweb-2.0.sh -o "$f" &&
-echo "e70f365465a697cd0afec9fd578fff16d7b677bb4641e2779955d6111b9cd78b  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/885e0f587fb202b8b0651bea21dd04192e408250/install-dudeweb-2.0.sh -o "$f" &&
+echo "1420975dc60e51dbc7451f024ca2daf3c6fa6045f09c2e1f43b721fe6887a73e  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -172,6 +172,9 @@ Come amministratore, apri la scheda dispositivo, seleziona IPv4, protocollo e po
 
 ## WebFig · 2.24.0
 
-L’amministratore può configurare WebFig nella scheda dispositivo. Scegli HTTPS, IPv4 e porta del servizio www-ssl. Salva utente e password nella sezione WebFig, poi premi Apri WebFig. Il browser remoto tenta un solo accesso sul modulo RouterOS riconosciuto. Richiede un certificato valido per l’IPv4 e riconosciuto dal browser del container. Non usa eccezioni TLS. Pagine personalizzate o accessi con ulteriori verifiche possono richiedere l’accesso manuale.
+L’amministratore può configurare WebFig nella scheda dispositivo. Scegli HTTPS, IPv4 e porta del servizio www-ssl. Salva utente e password nella sezione WebFig, poi premi Apri WebFig. Il browser remoto tenta un solo accesso sul modulo RouterOS riconosciuto. In HTTPS richiede un certificato valido per l’IPv4 e riconosciuto dal browser del container. Non usa eccezioni TLS. Pagine personalizzate o accessi con ulteriori verifiche possono richiedere l’accesso manuale.
 
 I dati sono cifrati con una chiave derivata dal segreto di configurazione e vincolata al cliente, alla mappa, al dispositivo, all’indirizzo e alla porta. Proteggi anche i backup e il file di configurazione. Il pulsante Elimina accesso cancella le credenziali salvate, senza revocare sessioni già aperte.
+
+## WebFig HTTP · 2.24.1
+Seleziona HTTP e la porta del servizio www nella scheda dispositivo. Salva separatamente le credenziali HTTP. Apri WebFig mostra IP e porta e chiede conferma a ogni apertura. Il collegamento HTTP tra il container e il dispositivo non è cifrato. Preferisci HTTPS. La selezione HTTP non riutilizza le credenziali salvate per HTTPS.
