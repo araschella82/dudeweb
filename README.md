@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/main/install-dudeweb-2.0.sh -o "$f" &&
-echo "97b1ab08ac6dc30d2f36055dbc00477d10ede0fa4a2ecb4fd5198c6531cd560b  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/9829872b575afb3f7346cd92f8f1513a34961eae/install-dudeweb-2.0.sh -o "$f" &&
+echo "916900a91e8cd4e6135b5d097c336ba14d788e80cc902a91638e553d5000b044  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
