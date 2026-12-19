@@ -1,4 +1,4 @@
-# DudeWeb 2.25.2
+# DudeWeb 2.26.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/987693eea5879aed97860394eced71d053bb8fed/install-dudeweb-2.0.sh -o "$f" &&
-echo "53b24355a0969f5c3ca025a58d2430869ca24e445b9b75589727f68ec4316e26  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/727fc3f1b544c1dbe3705e6128f427bc836859df/install-dudeweb-2.0.sh -o "$f" &&
+echo "23f52ab4cee14cb242695596c8a8f2e04bdbb2f26cbde457b3dcce0c0b93cf48  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -183,3 +183,9 @@ Seleziona HTTP e la porta del servizio www nella scheda dispositivo. Salva separ
 Apri la scheda dispositivo e seleziona Management come amministratore. Oltre a WebFig, browser remoto e WinBox, puoi aggiungere, modificare o eliminare collegamenti a uno degli IPv4 del dispositivo. Per HTTP e HTTPS indica anche un eventuale percorso come `/status`. Dalla versione 2.25.1 ogni collegamento web offre Browser integrato tramite il container e Browser PC in una nuova scheda. Entrambi usano la porta e il percorso salvati. Il login WebFig automatico rimane nel browser integrato. SSH e SFTP richiedono un programma associato. Desktop remoto scarica un file `.rdp` senza password. Non inserire segreti nei percorsi.
 
 In Management, Salva rimane accanto ai campi. I quattro pulsanti di apertura sono sotto, su due righe negli schermi piccoli.
+
+## Linee e guasti di zona · 2.26.0
+
+Nella scheda Monitoraggio del dispositivo scegli tipo linea, operatore e paese (comune o località). Usa **Aggiungi alla lista** per inserire un valore personalizzato e **Salva linea** per renderlo disponibile. Per località omonime indica anche la provincia. I dati sono legati agli identificativi di cliente, mappa, nodo e dispositivo.
+
+In **Guasti di zona** gli offline sono raggruppati per località e distinti tra attivi e ignorati. Seleziona un paese e premi Filtra. L’amministratore può aprire un guasto per la località, eventualmente limitato a operatore e tipo di linea. Il guasto resta aperto fino alla chiusura manuale. Le note e lo storico degli ultimi 100 guasti chiusi sono riservati all’amministratore. Gli utenti vedono i guasti delle zone associate alle linee dei loro clienti. Gli avvisi individuali restano attivi. Per aggiornare la vista usa **Aggiorna elenco**.
