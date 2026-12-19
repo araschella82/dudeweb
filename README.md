@@ -1,4 +1,4 @@
-# DudeWeb 2.20.1
+# DudeWeb 2.21.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/4e8226024c17d2ac36b215222b70b23981e0eb9c/install-dudeweb-2.0.sh -o "$f" &&
-echo "85c8ef5a5bdb6f6c29acaa97d7c59fd91c8f08279b8ac19e8ca30a959a9c88a3  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/00c750eac1d41af8ad4c0ccaaef057b913b47c68/install-dudeweb-2.0.sh -o "$f" &&
+echo "b05c2906cfaf604c0cb8c64e3f871262303926cfdfe5b8a60b11d22bd2da5dcd  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -144,3 +144,9 @@ DudeWeb legge il servizio Ping M2 e verifica le interruzioni aperte in dude.db a
 
 ## Contatti in dashboard · 2.20.1
 La dashboard amministrativa mostra il contatto di ogni RouterBOARD e l’ultima lettura SFTP riuscita di ogni Dude Server, incluse le anteprime. Seleziona un router per vedere i dispositivi o un server per gestire la sincronizzazione.
+
+## Stati in tempo reale · 2.21.0
+
+Attiva Dude Server sulle mappe collegate e configura baseUrl HTTPS. In Collega Dude Server genera i comandi e conserva il token privato. Verifica TEST OK dal CHR. Nel client The Dude crea la notifica Execute on server con il secondo comando e attivala per i passaggi a up e down dei servizi Ping. Dopo il primo evento verificato scegli Ogni giorno e salva la frequenza SFTP. Il comando usa la preferenza di verifica TLS generale.
+
+La mappa aperta interroga DudeWeb ogni 3 secondi, la dashboard con mappe Dude Server ogni 5 secondi al massimo come intervallo configurato. La rilevazione dipende dai tempi di The Dude. Lo stesso IPv4 principale può comparire su più mappe dello stesso cliente per lo stesso ID dispositivo. Gli IP ambigui vengono rifiutati. Un evento perso può lasciare uno stato errato fino alla prossima sincronizzazione. La revoca elimina gli stati live e ripristina la lettura SFTP.
