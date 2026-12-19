@@ -1,4 +1,4 @@
-# DudeWeb 2.22.0
+# DudeWeb 2.23.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/32c49fbfe56a7a71f142498d68fcf70482faf763/install-dudeweb-2.0.sh -o "$f" &&
-echo "f4c73c2329682eede053fb0fa79a16740401eadadb984181426a185045100cb0  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/839ffdd1f703542f72e528c024087370ef77d592/install-dudeweb-2.0.sh -o "$f" &&
+echo "29e1b35890524651285da82e712e8b67c2b20e17703e4738d783731e15e6c4de  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -163,3 +163,9 @@ Premi Ignora avviso per aggiungere un commento facoltativo di massimo 500 caratt
 Gli avvisi ignorati e i commenti, inclusi quelli precedenti, diventano visibili a tutti gli utenti autorizzati per il cliente. La data e l’ora sono disponibili per le nuove azioni. Per quelle precedenti viene usato il nome attuale dell’account se disponibile. Ogni autore può modificare il proprio commento. L’autore o l’amministratore può ripristinare l’avviso per tutti. Quando coesistono più commenti storici sullo stesso avviso il ripristino è riservato all’amministratore.
 
 Nella scheda dispositivo l’amministratore può selezionare **Escludi dagli avvisi della dashboard** e salvare la preferenza. L’esclusione interessa quel dispositivo sulla mappa scelta e resta attiva fino alla disattivazione. Monitoraggio e storico proseguono.
+
+## Browser remoto · 2.23.0
+
+Dopo l’installazione o l’aggiornamento esegui sul nodo Proxmox `bash install-dudeweb-2.0.sh --browser 124` usando lo stesso file verificato e il tuo ID container. Il modulo aggiunge Chromium Debian, Node.js, Playwright Core e un servizio locale su socket Unix. Richiede accesso ai repository Debian e a registry.npmjs.org. Il controllo esegue Chromium con sandbox e prova il socket. Se il CT blocca i namespace utente la prova può fallire. Consulta `journalctl -u dudeweb-browser-check -u dudeweb-browser` nel CT.
+
+Come amministratore, apri la scheda dispositivo, seleziona IPv4, protocollo e porta, poi Browser remoto. Il CT deve avere una rotta diretta. Usa HTTPS con verifica del certificato. Ogni sessione avvia un profilo temporaneo, massimo due sessioni simultanee, chiusura dopo cinque minuti di inattività o un’ora totale. I filtri del browser limitano le richieste alla destinazione selezionata. Mantieni i controlli di rete del CT e usa solo apparati fidati. Pagine con risorse esterne, finestre secondarie, autenticazione HTTP nativa e trasferimenti file possono richiedere Management esterno.
