@@ -1,4 +1,4 @@
-# DudeWeb 2.21.1
+# DudeWeb 2.21.2
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/39cd2edada39558769848c659dd6e38b409a556a/install-dudeweb-2.0.sh -o "$f" &&
-echo "9fa3afd58d59f8b9b6ed1bf5e13a4f81610bff3db0bdd0b31afaa1032730e86c  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/0081862820764865245ac137620b82389613ac9d/install-dudeweb-2.0.sh -o "$f" &&
+echo "83175b896c2ab05ab538aa11e3488e742984e9605bc35f1811315e78624842a0  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -154,3 +154,6 @@ La mappa aperta interroga DudeWeb ogni 3 secondi, la dashboard con mappe Dude Se
 ## Notifica globale · 2.21.1
 
 Da Collega Dude Server scarica il file .rsc per il CHR. Contiene il token privato, il test HTTPS e, se valido e richiesto, il certificato locale da importare per fetch. Elimina il file dal CHR dopo la prova. Per un server dedicato al cliente, crea una sola notifica Execute on server con il comando globale mostrato nella pagina e riportato come commento nel file. Selezionala nelle impostazioni globali Settings → Polling → Use Notifications mantenendo le notifiche esistenti. Questa attivazione avviene nel client The Dude. Controlla eventuali eccezioni locali e il nome della sonda Ping.
+
+## Commenti sugli avvisi ignorati · 2.21.2
+Premi Ignora avviso per aggiungere un commento facoltativo di massimo 500 caratteri. Il commento è personale e vale per la singola interruzione. Puoi modificarlo in Avvisi ignorati. Ripristina rimuove il commento insieme alla preferenza.
