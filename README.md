@@ -1,4 +1,4 @@
-# DudeWeb 2.32.0
+# DudeWeb 2.32.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/827152af7288b67402e67d40a11e9a59f11185ab/install-dudeweb-2.0.sh -o "$f" &&
-echo "55910c95baaac3755267f1f1263b1f90adeb15aec9889a10e5e1641f175686be  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/4d4879d2af97b0cbfc731d468d911f7cc5092694/install-dudeweb-2.0.sh -o "$f" &&
+echo "4d90ff83862a8f34b85d33e0ed355e239872a736d0f88eacc8e0bc45a44a2281  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -209,4 +209,4 @@ In Impostazioni cliente → Importa da The Dude, seleziona un file .dwmap (DWMAP
 
 ## Sonda DudeWeb
 
-Da Impostazioni generali → RouterBOARD, CHR e sonde DudeWeb crea una sonda con un nome e le reti CIDR autorizzate. Scarica lo script personalizzato Linux (Debian, Ubuntu o Raspberry Pi OS) o Windows, eseguilo con privilegi amministrativi e assegna i dispositivi alla sonda come sorgente del ping. Il token è riservato. La sonda apre una connessione WebSocket su HTTPS verso la baseUrl esistente, verifica il certificato e si riconnette automaticamente. Usa la scheda Management per HTTP/HTTPS, WinBox, SSH e RDP integrati. I client grafici integrati richiedono i moduli browser e WinBox sul container. La revoca del token interrompe la connessione entro 20 secondi circa.
+Da Impostazioni generali → RouterBOARD, CHR e sonde DudeWeb crea una sonda con un nome, URL HTTPS pubblico, modalità di verifica TLS e reti CIDR autorizzate. Scarica lo script personalizzato Linux (Debian, Ubuntu o Raspberry Pi OS) o Windows, eseguilo con privilegi amministrativi e assegna i dispositivi alla sonda come sorgente del ping. Il token è riservato. La sonda apre una connessione WebSocket su HTTPS verso l’URL della sonda, verifica il certificato mediante CA e nome host oppure mediante l’impronta SHA-256 del certificato DudeWeb e si riconnette automaticamente. Usa la scheda Management per HTTP/HTTPS, WinBox, SSH e RDP integrati. I client grafici integrati richiedono i moduli browser e WinBox sul container. La revoca del token interrompe la connessione entro 20 secondi circa.
