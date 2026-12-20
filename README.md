@@ -1,4 +1,4 @@
-# DudeWeb 2.33.1
+# DudeWeb 2.34.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c3dab50b55798291d8174553d27bb797bffbf093/install-dudeweb-2.0.sh -o "$f" &&
-echo "fb73bd3ed39607a581da47059a1b2620c426a51fd0c1ce8ea5100deb4b73851c  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/7a3f4ddf3be1b29de787081c2c2405c6d2e617f4/install-dudeweb-2.0.sh -o "$f" &&
+echo "856e806223aea914c51f23c8e225ff0c835cb3e835060e6a800433880bf42faf  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -218,3 +218,8 @@ I collegamenti Disinstalla Linux e Disinstalla Windows scaricano script che ferm
 
 
 La dashboard permette di cercare un dispositivo per nome, indirizzo IP, cliente o mappa. I risultati mostrano i collegamenti autorizzati e aprono la topologia centrata sul dispositivo scelto.
+
+
+## Avvisi Telegram
+
+In Impostazioni → Avvisi Telegram salva il token ricevuto da BotFather, avvia una chat con il bot o aggiungilo a un gruppo e rileva il Chat ID. Configura la destinazione di ciascuna mappa e invia una prova. Le notifiche automatiche includono offline, ripristino e guasti di zona per paese e tipo di linea. La coda conserva gli avvisi dopo un riavvio e usa un solo avviso per dispositivo e chat, comprese le mappe virtuali. Gli avvisi individuali ignorati o esclusi non producono nuove notifiche. Le zone considerano i dispositivi offline non esclusi. I dati scaduti non generano ripristini. In caso di timeout di rete durante un invio la ripetizione può occasionalmente consegnare un messaggio già accettato da Telegram.
