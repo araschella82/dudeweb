@@ -1,4 +1,4 @@
-# DudeWeb 2.31.4
+# DudeWeb 2.32.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/da5907db4f95170a2646b5f22769ee3322d2da5f/install-dudeweb-2.0.sh -o "$f" &&
-echo "7845fa1b89cebfea85aa5eb0078c20af693565ae40abc75fb85477083fa88a07  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/827152af7288b67402e67d40a11e9a59f11185ab/install-dudeweb-2.0.sh -o "$f" &&
+echo "55910c95baaac3755267f1f1263b1f90adeb15aec9889a10e5e1641f175686be  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -205,3 +205,8 @@ Come amministratore apri **Dispositivo → Management → WinBox integrato**. Il
 ## Importazione da DudeWeb Map Extractor per Windows
 
 In Impostazioni cliente → Importa da The Dude, seleziona un file .dwmap (DWMAP1) e l’origine del monitoraggio. Si crea una mappa separata con nodi IPv4, ritagli delle icone e collegamenti. Vista originale apre l’intera immagine statica, disponibile agli utenti del cliente. Rimuovi i dati riservati prima della cattura e verifica le proposte OCR e i collegamenti prima di attivare il monitoraggio. Il file non trasferisce servizi o storico.
+
+
+## Sonda DudeWeb
+
+Da Impostazioni generali → RouterBOARD, CHR e sonde DudeWeb crea una sonda con un nome e le reti CIDR autorizzate. Scarica lo script personalizzato Linux (Debian, Ubuntu o Raspberry Pi OS) o Windows, eseguilo con privilegi amministrativi e assegna i dispositivi alla sonda come sorgente del ping. Il token è riservato. La sonda apre una connessione WebSocket su HTTPS verso la baseUrl esistente, verifica il certificato e si riconnette automaticamente. Usa la scheda Management per HTTP/HTTPS, WinBox, SSH e RDP integrati. I client grafici integrati richiedono i moduli browser e WinBox sul container. La revoca del token interrompe la connessione entro 20 secondi circa.
