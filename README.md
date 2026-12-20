@@ -1,4 +1,4 @@
-# DudeWeb 2.31.2
+# DudeWeb 2.31.3
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/395454edce0a0053f1579687360adb1666a26e68/install-dudeweb-2.0.sh -o "$f" &&
-echo "37cab880d7f49b3ed0fe5a182db67c05454f3c0cf8a508d857863d1bea322b12  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/4f41bfb463f1dc1785fc41b682232bafaff44a52/install-dudeweb-2.0.sh -o "$f" &&
+echo "6c161c0298ac245c3bf9085e625b28a6ef2e4944c281385347fcf40804a694fa  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -194,7 +194,7 @@ In **Impostazioni → Email e SMTP** configura un server autenticato con TLS o S
 
 **Impostazioni → Log connessioni** mostra agli amministratori accessi riusciti e uscite esplicite da questa versione, con IP osservato dal server.
 
-**Mappe virtuali** · In Cliente → Impostazioni → Crea mappa puoi creare una mappa virtuale o assegnare una vista precedente. Compare tra le mappe del cliente, con posizioni indipendenti e monitoraggio originale. Tutti gli utenti autorizzati sul cliente della mappa vedono i dispositivi selezionati. Senza accesso al cliente di origine la scheda mostra solo nome, IP e stato nella mappa virtuale. La dashboard presenta ogni avviso una sola volta e dà precedenza alla mappa originale se accessibile. Gli avvisi visibili solo tramite una mappa virtuale sono in sola lettura e rispettano esclusioni e stato ignorato.
+**Mappe virtuali** · In Cliente → Impostazioni → Crea mappa puoi creare una mappa virtuale o assegnare una vista precedente. Compare tra le mappe del cliente, con posizioni indipendenti e monitoraggio originale. Tutti gli utenti autorizzati sul cliente della mappa vedono i dispositivi selezionati. Senza accesso al cliente di origine la scheda mostra solo nome, IP e stato nella mappa virtuale. La dashboard presenta ogni avviso una sola volta e dà precedenza alla mappa originale se accessibile. Gli utenti delle mappe virtuali possono ignorare gli avvisi, gestire i propri commenti e aprire segnalazioni SMTP con conferma. Stato ignorato e commenti sono condivisi con gli utenti delle mappe originali.
 
 ## WinBox integrato
 
