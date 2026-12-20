@@ -1,4 +1,4 @@
-# DudeWeb 2.33.0
+# DudeWeb 2.33.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/8693d176af03b7bb26becc752914c0c936527330/install-dudeweb-2.0.sh -o "$f" &&
-echo "496b1526c907fa70b0175a94de38defce4bc583e5f206fbc5991985bf323c86b  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c3dab50b55798291d8174553d27bb797bffbf093/install-dudeweb-2.0.sh -o "$f" &&
+echo "fb73bd3ed39607a581da47059a1b2620c426a51fd0c1ce8ea5100deb4b73851c  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -215,3 +215,6 @@ Da Impostazioni generali → RouterBOARD, CHR e sonde DudeWeb crea una sonda con
 ### Disinstallazione e RouterOS
 
 I collegamenti Disinstalla Linux e Disinstalla Windows scaricano script che fermano il servizio o il task di avvio e rimuovono i file della sonda. Il token si revoca separatamente da DudeWeb. Per una RouterBOARD o CHR con RouterOS 7, pacchetto Container attivato e architettura ARMv7, ARM64 o x86 compatibile, usa Installa su RouterBOARD / CHR nella scheda della sonda. Indica il bridge LAN, un IPv4 libero, il gateway, il disco esterno e la sintassi Container della versione installata. Il file `.rsc` usa Alpine e le reti autorizzate nel token della sonda. Importalo sul router dopo aver attivato Container con conferma fisica. Il primo avvio richiede accesso a Docker Hub e ai repository Alpine. Il monitoraggio RouterOS nativo continua a supportare i router senza Container; per il management via tunnel HTTPS su quei modelli serve una sonda esterna.
+
+
+La dashboard permette di cercare un dispositivo per nome, indirizzo IP, cliente o mappa. I risultati mostrano i collegamenti autorizzati e aprono la topologia centrata sul dispositivo scelto.
