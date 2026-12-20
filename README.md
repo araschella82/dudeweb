@@ -1,4 +1,4 @@
-# DudeWeb 2.32.2
+# DudeWeb 2.32.3
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6340c169f4e5cc4912a7ee9d4f72dad67e7d71d6/install-dudeweb-2.0.sh -o "$f" &&
-echo "ad3aa14f15c6a5f62ddfbcd28da29ea716f42f855ba139a9c0928a91ade73af7  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/af8f9db11448846567caa961d2e9d7b0961d8b7c/install-dudeweb-2.0.sh -o "$f" &&
+echo "580cf62a0f9d1192ee8fc7427d223dc95c3ae4246a5d90ed05485d80c960877b  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
