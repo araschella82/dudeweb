@@ -3308,6 +3308,7 @@ bash new/sync/install-link.sh
 if ! grep -Fq 'dude-probe|dude-event|events|users|dispositivo|elimina-cliente' "$ng";then
  sed -i 's/dude-monitor|dude-probe)/dude-monitor|dude-probe|dude-event|events|users|dispositivo|elimina-cliente)/' "$ng"
 fi
+sed -i "s|location = / { return 302 /index.php; }|location = / { absolute_redirect off; return 302 /index.php; }|" "$ng"
 bash new/tls/fpm.sh
 for page in index dude users events dispositivo elimina-cliente; do
  for try in 1 2 3 4 5; do
@@ -3511,7 +3512,7 @@ server {
   fastcgi_pass unix:/run/php/phpVERSION-fpm.sock;
   fastcgi_read_timeout 200s;
  }
- location = / { return 302 /index.php; }
+ location = / { absolute_redirect off; return 302 /index.php; }
  location / { return 404; }
  location ~ \.php { return 404; }
 }
