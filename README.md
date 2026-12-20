@@ -1,4 +1,4 @@
-# DudeWeb 2.29.0
+# DudeWeb 2.30.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/96623074506e4a9cf63ad79eb7b013b05c205fb4/install-dudeweb-2.0.sh -o "$f" &&
-echo "87232699a8389d4b8f2c3cacfa7f1970fc2f322d8e610d8657bd113c9106fa72  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/998b86e6e3024bd35c9f18b1de56163a07516030/install-dudeweb-2.0.sh -o "$f" &&
+echo "bd2ecf54fa131c380ebf2c5370f52eda854b828751e7188bf167178b0cf7f419  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -184,11 +184,17 @@ Apri la scheda dispositivo e seleziona Management come amministratore. Oltre a W
 
 In Management, Salva rimane accanto ai campi. I quattro pulsanti di apertura sono sotto, su due righe negli schermi piccoli.
 
-## Linee e guasti di zona · 2.26.0
+## Linee e guasti di zona · 2.30.0
 
 Nella scheda Monitoraggio del dispositivo scegli tipo linea, operatore e paese (comune o località). Usa **Aggiungi alla lista** per inserire un valore personalizzato e **Salva linea** per renderlo disponibile. Per località omonime indica anche la provincia. I dati sono legati agli identificativi di cliente, mappa, nodo e dispositivo.
 
-In **Guasti di zona** gli offline sono raggruppati per località e distinti tra attivi e ignorati. Seleziona un paese e premi Filtra. L’amministratore può aprire un guasto per la località, eventualmente limitato a operatore e tipo di linea. Il guasto resta aperto fino alla chiusura manuale. Le note e lo storico degli ultimi 100 guasti chiusi sono riservati all’amministratore. Gli utenti vedono i guasti delle zone associate alle linee dei loro clienti. Gli avvisi individuali restano attivi. Per aggiornare la vista usa **Aggiorna elenco**.
+In **Guasti di zona** compaiono automaticamente almeno due dispositivi offline visibili con stesso comune e tipo di linea. Contano anche gli avvisi ignorati, esclusi i dispositivi nascosti dalla dashboard. Il gruppo scompare sotto soglia. I casi precedenti restano nel database.
+
+In **Impostazioni → Email e SMTP** configura un server autenticato con TLS o STARTTLS, mittente e destinatario. Con **Apri segnalazione** ogni utente può verificare e confermare la mail relativa a un proprio avviso. Il server ricontrolla l’interruzione prima dell’invio.
+
+**Impostazioni → Log connessioni** mostra agli amministratori accessi riusciti e uscite esplicite da questa versione, con IP osservato dal server.
+
+**Mappe virtuali** consente agli amministratori di scegliere dispositivi di più mappe, posizionarli e salvare la disposizione. Ogni utente vede soltanto i dispositivi dei clienti autorizzati. Le viste condivise riutilizzano gli stati esistenti.
 
 ## WinBox integrato
 
