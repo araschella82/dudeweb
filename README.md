@@ -1,4 +1,4 @@
-# DudeWeb 2.30.0
+# DudeWeb 2.31.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/998b86e6e3024bd35c9f18b1de56163a07516030/install-dudeweb-2.0.sh -o "$f" &&
-echo "bd2ecf54fa131c380ebf2c5370f52eda854b828751e7188bf167178b0cf7f419  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/3261060d9fa5afe479b1bf79a41ef61cc6a86c8d/install-dudeweb-2.0.sh -o "$f" &&
+echo "a74523b29b322313ca2c5c48e019e0b732700be6677a89c67e237a3e05b99ac5  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -194,7 +194,7 @@ In **Impostazioni → Email e SMTP** configura un server autenticato con TLS o S
 
 **Impostazioni → Log connessioni** mostra agli amministratori accessi riusciti e uscite esplicite da questa versione, con IP osservato dal server.
 
-**Mappe virtuali** consente agli amministratori di scegliere dispositivi di più mappe, posizionarli e salvare la disposizione. Ogni utente vede soltanto i dispositivi dei clienti autorizzati. Le viste condivise riutilizzano gli stati esistenti.
+**Mappe virtuali** · In Cliente → Impostazioni → Crea mappa puoi creare una mappa virtuale o assegnare una vista precedente. Compare tra le mappe del cliente, con posizioni indipendenti e monitoraggio originale. Per vedere ciascun dispositivo occorre anche l’accesso al cliente di origine.
 
 ## WinBox integrato
 
