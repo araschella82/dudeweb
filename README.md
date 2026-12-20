@@ -1,4 +1,4 @@
-# DudeWeb 2.32.3
+# DudeWeb 2.33.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/af8f9db11448846567caa961d2e9d7b0961d8b7c/install-dudeweb-2.0.sh -o "$f" &&
-echo "580cf62a0f9d1192ee8fc7427d223dc95c3ae4246a5d90ed05485d80c960877b  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/8693d176af03b7bb26becc752914c0c936527330/install-dudeweb-2.0.sh -o "$f" &&
+echo "496b1526c907fa70b0175a94de38defce4bc583e5f206fbc5991985bf323c86b  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -210,3 +210,8 @@ In Impostazioni cliente → Importa da The Dude, seleziona un file .dwmap (DWMAP
 ## Sonda DudeWeb
 
 Da Impostazioni generali → RouterBOARD, CHR e sonde DudeWeb crea una sonda con un nome, URL HTTPS pubblico, modalità di verifica TLS e reti CIDR autorizzate. Scarica lo script personalizzato Linux (Debian, Ubuntu o Raspberry Pi OS) o Windows, eseguilo con privilegi amministrativi e assegna i dispositivi alla sonda come sorgente del ping. Il token è riservato. La sonda apre una connessione WebSocket su HTTPS verso l’URL della sonda, verifica il certificato mediante CA e nome host oppure mediante l’impronta SHA-256 del certificato DudeWeb e si riconnette automaticamente. Usa la scheda Management per HTTP/HTTPS, WinBox, SSH e RDP integrati. I client grafici integrati richiedono i moduli browser e WinBox sul container. La revoca del token interrompe la connessione entro 20 secondi circa.
+
+
+### Disinstallazione e RouterOS
+
+I collegamenti Disinstalla Linux e Disinstalla Windows scaricano script che fermano il servizio o il task di avvio e rimuovono i file della sonda. Il token si revoca separatamente da DudeWeb. Per una RouterBOARD o CHR con RouterOS 7, pacchetto Container attivato e architettura ARMv7, ARM64 o x86 compatibile, usa Installa su RouterBOARD / CHR nella scheda della sonda. Indica il bridge LAN, un IPv4 libero, il gateway, il disco esterno e la sintassi Container della versione installata. Il file `.rsc` usa Alpine e le reti autorizzate nel token della sonda. Importalo sul router dopo aver attivato Container con conferma fisica. Il primo avvio richiede accesso a Docker Hub e ai repository Alpine. Il monitoraggio RouterOS nativo continua a supportare i router senza Container; per il management via tunnel HTTPS su quei modelli serve una sonda esterna.
