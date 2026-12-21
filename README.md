@@ -1,4 +1,4 @@
-# DudeWeb 2.38.0
+# DudeWeb 2.39.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,22 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6180ec54d8e89baf81f9854a367711511519ed2e/install-dudeweb-2.0.sh -o "$f" &&
-echo "9731d5b3200317340cbde9b653ea726d080b2d0d1619762f7a2222a7a7e4e73c  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/322328723f1dd1ad7c781e502bd7aaf641f306d9/install-dudeweb-2.0.sh -o "$f" &&
+echo "f53239cc19bae11e92e2b28576eb19409a6cdecc9b26ecf32fbc8fb33f39395a  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Certificati Let's Encrypt (2.39.0)
+
+Nel CT Proxmox, apri **Impostazioni → Impostazioni generali** e salva `baseUrl` con il nome DNS pubblico. In **Let's Encrypt** inserisci l'email, conferma le condizioni del servizio e premi **Richiedi e attiva Let’s Encrypt**. L'emissione avviene in background con Certbot e la challenge HTTP-01. Il certificato precedente e la chiave vengono salvati in `/var/lib/dudeweb-tls` prima dell'attivazione. Se il controllo HTTPS fallisce, viene ripristinata la coppia precedente.
+
+Il server DNS deve puntare al CT o al suo NAT pubblico. La porta TCP 80 deve raggiungere il CT dalla rete Internet durante la verifica. Nginx sulla porta 80 serve soltanto `/.well-known/acme-challenge/` e restituisce 404 per le altre richieste. È necessario mantenere raggiungibile la porta per i rinnovi automatici; Let's Encrypt non pubblica una lista fissa di IP di verifica. [Documentazione HTTP-01](https://letsencrypt.org/docs/challenge-types/).
+
+Il timer `dudeweb-acme.timer` controlla periodicamente il rinnovo e riutilizza la chiave Let’s Encrypt. In caso di errore consulta la pagina Impostazioni e `journalctl -u dudeweb-acme.service`. Se rigeneri il certificato autofirmato, il rinnovo automatico Let's Encrypt viene disattivato. Gli script RouterOS usano la CA pubblica senza importare il certificato terminale. Le sonde con un certificato fissato vanno riconfigurate per utilizzare la CA pubblica e scaricate nuovamente. Per una mappa remota già collegata, apri **Collegamento remoto → Aggiorna verifica TLS**, svuota l'impronta e salva dopo l'attivazione del certificato pubblico valido.
 
 ## Mappe locali e remote (2.38.0)
 
