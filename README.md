@@ -1,4 +1,4 @@
-# DudeWeb 2.36.1
+# DudeWeb 2.36.2
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/d94805b39e68ed49964551ec4c63f060503e3f6c/install-dudeweb-2.0.sh -o "$f" &&
-echo "5e686aa7c0660c8a7218a673280ac27aa220008e984461305cc6d847e947b683  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/273ce235663699f2ba64e12dbb72ed9049342377/install-dudeweb-2.0.sh -o "$f" &&
+echo "77a89efcf6b1c576907722fca9d315491dac735df89df470eaed2db71bc99db6  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -243,3 +243,9 @@ In Impostazioni cliente → Mappe → Segnalazioni salva il destinatario predefi
 ## Più destinatari di segnalazioni per mappa (2.36.1)
 
 In Impostazioni cliente → Mappe → Segnalazioni aggiungi più indirizzi e seleziona il predefinito. Il destinatario precedente è conservato. Quando apri una segnalazione, il menu mostra gli indirizzi salvati nelle mappe autorizzate del dispositivo e il destinatario generale SMTP. Il predefinito della mappa è selezionato automaticamente. Se viene rimosso, si torna al destinatario generale.
+
+## Cambio IP automatico Dude Server e colori delle linee (2.36.2)
+
+Con una notifica Ping da un IP nuovo o condiviso, DudeWeb programma una lettura SFTP degli indirizzi e degli stati, associandoli ai dispositivi tramite il loro identificativo in The Dude. Il controllo IP e stati è indipendente dalla sincronizzazione della topologia, con intervallo predefinito di 15 minuti e impostazioni 5, 15, 30, 60 minuti oppure solo in risposta a un evento. Gli eventi già associabili continuano a essere elaborati immediatamente. Quando si rileva un IP cambiato, le mappe aggiornano le etichette al successivo controllo live. Le notifiche installate sul CHR continuano a funzionare con lo stesso formato.
+
+I collegamenti delle mappe normali e virtuali mostrano FTTH in azzurro, FWA in verde scuro, FTTC in giallo, altre tipologie in verde. La classificazione usa il tipo linea dei dispositivi collegati. Se entrambi gli estremi hanno tipi riconosciuti differenti, prevale il tipo del primo estremo del collegamento.
