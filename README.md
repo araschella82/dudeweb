@@ -1,4 +1,4 @@
-# DudeWeb 2.35.0
+# DudeWeb 2.35.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/d55640f40bfafe8c006251524a5b5db5ae3f7103/install-dudeweb-2.0.sh -o "$f" &&
-echo "554d89de71a03dc1d1595391da6c5f1f606865a3c2973c90a83b693d6f3be347  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6aebf33543c0d1deae644927343d87d459c04d9e/install-dudeweb-2.0.sh -o "$f" &&
+echo "f1b8da03fff081149242a3ed37fd003c878bbfa427267ae3254ce8baa84a8cac  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -227,3 +227,7 @@ In Impostazioni → Avvisi Telegram salva il token ricevuto da BotFather, avvia 
 ## Consultazione interattiva Telegram (2.35.0)
 
 In Avvisi Telegram assegna il Chat ID e abilita Menu consultazione offline. In Telegram invia `/menu` oppure `/start` al bot. Seleziona cliente e mappa tramite i pulsanti, poi scorri gli offline oppure aggiorna i risultati. Il menu funziona anche con le notifiche automatiche disattivate. Ogni chat consulta esclusivamente le mappe assegnate e abilitate, anche virtuali. Le destinazioni esistenti hanno la consultazione attiva e possono disattivarla per singola mappa.
+
+## Avvisi Telegram (2.35.1)
+
+Al ripristino il bot elimina gli avvisi individuali precedenti del medesimo dispositivo nella stessa chat e conserva il nuovo messaggio di ripristino, se abilitato. Telegram consente la cancellazione entro 48 ore. Gli avvisi precedenti alla versione 2.35.1 non hanno un identificativo registrato. I messaggi automatici e i risultati del menu non includono URL di DudeWeb.
