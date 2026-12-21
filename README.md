@@ -1,4 +1,4 @@
-# DudeWeb 2.35.1
+# DudeWeb 2.36.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6aebf33543c0d1deae644927343d87d459c04d9e/install-dudeweb-2.0.sh -o "$f" &&
-echo "f1b8da03fff081149242a3ed37fd003c878bbfa427267ae3254ce8baa84a8cac  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/44714cff6668569fc97321e7e405b4eaa5033ab2/install-dudeweb-2.0.sh -o "$f" &&
+echo "4ca489a45e03e865d2ccb5306d9869f620f6456c531bf8ceae0886b364c39459  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -231,3 +231,11 @@ In Avvisi Telegram assegna il Chat ID e abilita Menu consultazione offline. In T
 ## Avvisi Telegram (2.35.1)
 
 Al ripristino il bot elimina gli avvisi individuali precedenti del medesimo dispositivo nella stessa chat e conserva il nuovo messaggio di ripristino, se abilitato. Telegram consente la cancellazione entro 48 ore. Gli avvisi precedenti alla versione 2.35.1 non hanno un identificativo registrato. I messaggi automatici e i risultati del menu non includono URL di DudeWeb.
+
+## Import CSV e scheda dispositivo (2.36.0)
+
+Importa i CSV UTF-8 esportati da The Dude con intestazione `Flag,Name,Addresses,MAC,Type,Maps,Services Down,Notes`. Puoi creare una nuova mappa da Impostazioni cliente → Importa da The Dude oppure aggiungere dispositivi alla mappa manuale aperta. Il primo IPv4 valido identifica il dispositivo. Gli IP duplicati vengono deduplicati e i metadati mancanti integrati. I MAC abbreviati dal produttore sono mantenuti come esportati. Gli amministratori possono modificare il MAC sulla scheda dispositivo. Il ping di prova permette di scegliere IPv4, numero di ping e sorgente locale o RouterBOARD registrata. Il test è indipendente dallo storico e la RouterBOARD lo riceve tramite il protocollo di polling già installato.
+
+## Destinatario segnalazioni per mappa (2.36.0)
+
+In Impostazioni cliente → Mappe → Segnalazioni salva il destinatario predefinito della mappa. Se il campo è vuoto viene utilizzato il destinatario generale di Email e SMTP. Apri segnalazione dalla dashboard, modifica o scegli l’indirizzo suggerito e conferma l’invio.
