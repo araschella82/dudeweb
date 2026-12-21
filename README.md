@@ -1,4 +1,4 @@
-# DudeWeb 2.36.2
+# DudeWeb 2.37.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/273ce235663699f2ba64e12dbb72ed9049342377/install-dudeweb-2.0.sh -o "$f" &&
-echo "77a89efcf6b1c576907722fca9d315491dac735df89df470eaed2db71bc99db6  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c4f192e38467e0e8908a296a5a629aaeb6eff560/install-dudeweb-2.0.sh -o "$f" &&
+echo "f7442a4feabb6f93342e86a70171e635cb102eccfc8f6d2ff97ca28e81d17928  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -248,4 +248,10 @@ In Impostazioni cliente → Mappe → Segnalazioni aggiungi più indirizzi e sel
 
 Con una notifica Ping da un IP nuovo o condiviso, DudeWeb programma una lettura SFTP degli indirizzi e degli stati, associandoli ai dispositivi tramite il loro identificativo in The Dude. Il controllo IP e stati è indipendente dalla sincronizzazione della topologia, con intervallo predefinito di 15 minuti e impostazioni 5, 15, 30, 60 minuti oppure solo in risposta a un evento. Gli eventi già associabili continuano a essere elaborati immediatamente. Quando si rileva un IP cambiato, le mappe aggiornano le etichette al successivo controllo live. Le notifiche installate sul CHR continuano a funzionare con lo stesso formato.
 
-I collegamenti delle mappe normali e virtuali mostrano FTTH in azzurro, FWA in verde scuro, FTTC in giallo, altre tipologie in verde. La classificazione usa il tipo linea dei dispositivi collegati. Se entrambi gli estremi hanno tipi riconosciuti differenti, prevale il tipo del primo estremo del collegamento.
+La versione 2.36.2 introduce la classificazione dei collegamenti per tipo linea. Dalla 2.37.0 la colorazione è applicata alle icone dei dispositivi.
+
+## Dispositivi DNS e aggiornamenti dalle impostazioni (2.37.0)
+
+Nel modulo Aggiungi dispositivo indica il nome, il DNS o IPv4, il tipo linea, operatore e paese. Il DNS ha la precedenza e DudeWeb risolve l’IPv4 dal container. Il controllo DNS viene ripetuto automaticamente e aggiorna gli indirizzi e i riferimenti della mappa. In caso di errore DNS il monitoraggio automatico attende un indirizzo valido. Le icone dei dispositivi disponibili sono azzurre per FTTH, verde scuro per FWA, gialle per FTTC e verdi per le altre tipologie. Gli stati offline, parziale e senza dati conservano i colori rosso, arancione e grigio.
+
+Dopo un primo aggiornamento su Proxmox alla 2.37.0, apri Impostazioni DudeWeb → Aggiornamento DudeWeb. Verifica gli aggiornamenti, poi conferma la versione disponibile. Il servizio sul nodo verifica il pacchetto pubblicato e usa la stessa procedura con backup del comando `--update`. Durante l’installazione la pagina può risultare temporaneamente irraggiungibile. Il registro del nodo è `/var/lib/dudeweb-pve/update-<CT>.log`.
