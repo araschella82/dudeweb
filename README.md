@@ -1,4 +1,4 @@
-# DudeWeb 2.36.0
+# DudeWeb 2.36.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/44714cff6668569fc97321e7e405b4eaa5033ab2/install-dudeweb-2.0.sh -o "$f" &&
-echo "4ca489a45e03e865d2ccb5306d9869f620f6456c531bf8ceae0886b364c39459  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/d94805b39e68ed49964551ec4c63f060503e3f6c/install-dudeweb-2.0.sh -o "$f" &&
+echo "5e686aa7c0660c8a7218a673280ac27aa220008e984461305cc6d847e947b683  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -238,4 +238,8 @@ Importa i CSV UTF-8 esportati da The Dude con intestazione `Flag,Name,Addresses,
 
 ## Destinatario segnalazioni per mappa (2.36.0)
 
-In Impostazioni cliente → Mappe → Segnalazioni salva il destinatario predefinito della mappa. Se il campo è vuoto viene utilizzato il destinatario generale di Email e SMTP. Apri segnalazione dalla dashboard, modifica o scegli l’indirizzo suggerito e conferma l’invio.
+In Impostazioni cliente → Mappe → Segnalazioni salva il destinatario predefinito della mappa. Se il campo è vuoto viene utilizzato il destinatario generale di Email e SMTP. Apri segnalazione dalla dashboard, scegli l’indirizzo dal menu e conferma l’invio.
+
+## Più destinatari di segnalazioni per mappa (2.36.1)
+
+In Impostazioni cliente → Mappe → Segnalazioni aggiungi più indirizzi e seleziona il predefinito. Il destinatario precedente è conservato. Quando apri una segnalazione, il menu mostra gli indirizzi salvati nelle mappe autorizzate del dispositivo e il destinatario generale SMTP. Il predefinito della mappa è selezionato automaticamente. Se viene rimosso, si torna al destinatario generale.
