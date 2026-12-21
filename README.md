@@ -1,4 +1,4 @@
-# DudeWeb 2.37.0
+# DudeWeb 2.38.0
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,23 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c4f192e38467e0e8908a296a5a629aaeb6eff560/install-dudeweb-2.0.sh -o "$f" &&
-echo "f7442a4feabb6f93342e86a70171e635cb102eccfc8f6d2ff97ca28e81d17928  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6180ec54d8e89baf81f9854a367711511519ed2e/install-dudeweb-2.0.sh -o "$f" &&
+echo "9731d5b3200317340cbde9b653ea726d080b2d0d1619762f7a2222a7a7e4e73c  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Mappe locali e remote (2.38.0)
+
+In **Impostazioni cliente → Aggiungi mappa** scegli **Locale**, **Remota** o **Virtuale**.
+
+- **Locale:** crea la mappa manualmente oppure importa `dude.db`, un CSV UTF-8 di The Dude (`Flag, Name, Addresses, MAC, Type, Maps, Services Down, Notes`) o `.dwmap`. Seleziona DudeWeb, una RouterBOARD o una sonda come sorgente di monitoraggio. Per modificare la sorgente predefinita apri **Monitoraggio locale** nelle impostazioni della mappa.
+- **Remota · Dude Server:** collega il CHR/RouterBOARD via SFTP, seleziona le mappe da sincronizzare e configura le notifiche live. I ping seguono gli stati del Dude Server. Per passare al monitoraggio indipendente premi **Trasforma in mappa locale**, scegli la sorgente e conferma. La conversione acquisisce una copia coerente aggiornata del database e scollega solo la mappa selezionata dopo l'importazione riuscita. Se la lettura fallisce il collegamento resta attivo. Controlla l'esito nella pagina Dude Server.
+- **Remota · altro DudeWeb:** aggiorna entrambe le installazioni alla 2.38.0. Sul DudeWeb sorgente apri **Condividi con DudeWeb** accanto alla mappa e genera un token di lettura. Sul destinatario scegli **Remota → Altro DudeWeb** e inserisci URL HTTPS e token. Con certificato autofirmato usa l'impronta della chiave TLS mostrata dal sorgente, verificata tramite un canale indipendente. La mappa e gli stati vengono riletti periodicamente (circa 15–20 secondi se il server è raggiungibile). Il destinatario non esegue ping duplicati. I dati diventano scaduti dopo due minuti senza aggiornamenti. Revoca il token sul sorgente per interrompere la condivisione.
+- **Virtuale:** riunisce dispositivi di altre mappe mantenendo il monitoraggio originale.
 
 ## Primo utilizzo
 
