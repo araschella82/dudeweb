@@ -1,4 +1,4 @@
-# DudeWeb 2.39.2
+# DudeWeb 2.39.3
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,18 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/ba4da397528bb16ace87082b91eadc810376edb7/install-dudeweb-2.0.sh -o "$f" &&
-echo "d95c1c77a75b8c3cce15a439749514c17b4d5d1f96185de8622fb09b980cbbaa  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c7016ef388e174e1ad7ab570a31e9aa8164649d4/install-dudeweb-2.0.sh -o "$f" &&
+echo "cd417a7fec9da2c24c87d402a0bf02b6f85647b28015df15fa34306e5dc34ce7  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Importa CSV libero (2.39.3)
+
+Nelle mappe locali e nella pagina di importazione puoi aprire **Importa CSV libero**, caricare un file CSV con intestazione facoltativa e scegliere il separatore (automatico, virgola, punto e virgola, tabulazione o barra verticale). Dopo l'anteprima associa nome e IPv4 o DNS; opzionalmente associa MAC, tipo dispositivo, tipo linea, operatore, comune, IP del nodo collegato e note. Puoi scegliere un tipo dispositivo predefinito e salvare le associazioni come modello riutilizzabile. I dispositivi già presenti conservano IP e classificazione. Le righe non valide bloccano l'importazione. L'importazione standard CSV di The Dude resta disponibile.
 
 ## Tipologia dispositivo (2.39.2)
 
