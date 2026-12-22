@@ -1,4 +1,4 @@
-# DudeWeb 2.39.3
+# DudeWeb 2.39.4
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,18 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c7016ef388e174e1ad7ab570a31e9aa8164649d4/install-dudeweb-2.0.sh -o "$f" &&
-echo "cd417a7fec9da2c24c87d402a0bf02b6f85647b28015df15fa34306e5dc34ce7  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/fcff1fa8b0db1ae1bd5e781f851fed88b68f90ad/install-dudeweb-2.0.sh -o "$f" &&
+echo "213a994e4b84e128e38940dd46850cb0b68b586113b8489d635f1065a6ac7a47  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Monitoraggio della mappa e IP duplicati (2.39.4)
+
+Nelle mappe locali e remote usa **Disattiva monitoraggio di tutti** per sospendere tutti i dispositivi della mappa, anche durante successive sincronizzazioni e importazioni. **Attiva monitoraggio di tutti** riattiva gli IPv4 disponibili conservando, ove presenti, IP, sorgente e impostazioni individuali. Una mappa remota DudeWeb monitora i dispositivi previsti dalla sorgente. Le mappe virtuali seguono il monitoraggio delle mappe di origine. Le importazioni CSV saltano gli IP già presenti nella mappa o nel file, senza aggiornare i dati dei dispositivi esistenti.
 
 ## Importa CSV libero (2.39.3)
 
