@@ -1,4 +1,4 @@
-# DudeWeb 2.39.0
+# DudeWeb 2.39.1
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,18 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/322328723f1dd1ad7c781e502bd7aaf641f306d9/install-dudeweb-2.0.sh -o "$f" &&
-echo "f53239cc19bae11e92e2b28576eb19409a6cdecc9b26ecf32fbc8fb33f39395a  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/9db2713d022f3a45b5106f7d5d40b515d0b93954/install-dudeweb-2.0.sh -o "$f" &&
+echo "d75530d39b84733b73ae06c2ebfbc4fc3901df7f1f7f0e221aa03e7594c2d19a  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Visualizzazione delle mappe (2.39.1)
+
+Nelle **Impostazioni cliente → Mappe → Visualizzazione** scegli **Mappa grafica** oppure **Tabella dispositivi**. La scelta vale per tutti gli utenti della mappa locale, remota o virtuale. La tabella mostra indirizzo, DNS, tipo linea, operatore, paese e stato aggiornato automaticamente, con ricerca e filtro per stato. Dalla tabella puoi aprire la scheda dispositivo e, se possibile, modificare le posizioni nella vista grafica.
 
 ## Certificati Let's Encrypt (2.39.0)
 
