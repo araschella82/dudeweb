@@ -1,4 +1,4 @@
-# DudeWeb 2.39.1
+# DudeWeb 2.39.2
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,18 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/9db2713d022f3a45b5106f7d5d40b515d0b93954/install-dudeweb-2.0.sh -o "$f" &&
-echo "d75530d39b84733b73ae06c2ebfbc4fc3901df7f1f7f0e221aa03e7594c2d19a  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/ba4da397528bb16ace87082b91eadc810376edb7/install-dudeweb-2.0.sh -o "$f" &&
+echo "d95c1c77a75b8c3cce15a439749514c17b4d5d1f96185de8622fb09b980cbbaa  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Tipologia dispositivo (2.39.2)
+
+Nel modulo **Aggiungi dispositivo** e nella scheda dispositivo puoi selezionare Router proprietà, Router noleggio, Switch, PC, Stampante, Access Point o CPE Micso. La scelta associa l’icona e viene mostrata nella vista grafica e tabellare. I dispositivi esistenti conservano la vista automatica fino alla classificazione. Le mappe virtuali riprendono il tipo della sorgente e le mappe remote DudeWeb possono riceverlo durante la sincronizzazione.
 
 ## Visualizzazione delle mappe (2.39.1)
 
