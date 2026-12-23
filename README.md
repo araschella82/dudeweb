@@ -1,4 +1,4 @@
-# DudeWeb 2.39.6
+# DudeWeb 2.39.7
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,18 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/41a013c1fafba06ad63281f373605e1554d64183/install-dudeweb-2.0.sh -o "$f" &&
-echo "c6b2f68ea42c71e75b8493934199af3bbf3ff86d296b162c10d083ed01cadf4c  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c517131606554778aeef16a32c7d8588f91353b7/install-dudeweb-2.0.sh -o "$f" &&
+echo "7bda350e395f55f6b21d0a2cb7efea8490d8101e4c0adf4f729f9b32a49fa3ce  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Navigazione della mappa (2.39.7)
+
+I comandi di monitoraggio, il riepilogo e lo storico sono sotto la mappa. La rotellina del mouse sopra la mappa grafica esegue lo zoom sul punto indicato dal cursore.
 
 ## Dashboard e ping della mappa (2.39.6)
 
