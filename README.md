@@ -1,4 +1,4 @@
-# DudeWeb 2.39.4
+# DudeWeb 2.39.5
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,14 +8,18 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/fcff1fa8b0db1ae1bd5e781f851fed88b68f90ad/install-dudeweb-2.0.sh -o "$f" &&
-echo "213a994e4b84e128e38940dd46850cb0b68b586113b8489d635f1065a6ac7a47  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6421bb6c142224ec6bed14cf1678a07e6e55b42a/install-dudeweb-2.0.sh -o "$f" &&
+echo "2f25c6f19960b12d444fdfcf0375dc7bc3202d2efd8696efaa05adcf48ce2322  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
 L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 vCPU, 2 GiB di RAM e 16 GiB di disco. Richiede Internet e uno storage per template e container. Scegli bridge e IPv4 e controlla il riepilogo prima di confermare con `SI`. Il database parte vuoto.
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
+
+## Dashboard e ping della mappa (2.39.5)
+
+Nelle impostazioni cliente, per ciascuna mappa apri **Dashboard e ping**. Puoi escludere gli eventi della mappa dalla dashboard conservando il monitoraggio. Per le mappe locali puoi impostare numero e intervallo dei ping. Le impostazioni individuali prevalgono su quelle della mappa, seguite dai valori generali. Le mappe remote e virtuali seguono il monitoraggio della sorgente. Il servizio ICMP riconosce le risposte di rete irraggiungibile e i timeout, mantenendo distinti gli errori di esecuzione.
 
 ## Monitoraggio della mappa e IP duplicati (2.39.4)
 
