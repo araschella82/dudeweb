@@ -1,4 +1,4 @@
-# DudeWeb 2.39.5
+# DudeWeb 2.39.6
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/6421bb6c142224ec6bed14cf1678a07e6e55b42a/install-dudeweb-2.0.sh -o "$f" &&
-echo "2f25c6f19960b12d444fdfcf0375dc7bc3202d2efd8696efaa05adcf48ce2322  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/41a013c1fafba06ad63281f373605e1554d64183/install-dudeweb-2.0.sh -o "$f" &&
+echo "c6b2f68ea42c71e75b8493934199af3bbf3ff86d296b162c10d083ed01cadf4c  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -17,9 +17,9 @@ L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 v
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
 
-## Dashboard e ping della mappa (2.39.5)
+## Dashboard e ping della mappa (2.39.6)
 
-Nelle impostazioni cliente, per ciascuna mappa apri **Dashboard e ping**. Puoi escludere gli eventi della mappa dalla dashboard conservando il monitoraggio. Per le mappe locali puoi impostare numero e intervallo dei ping. Le impostazioni individuali prevalgono su quelle della mappa, seguite dai valori generali. Le mappe remote e virtuali seguono il monitoraggio della sorgente. Il servizio ICMP riconosce le risposte di rete irraggiungibile e i timeout, mantenendo distinti gli errori di esecuzione.
+Nelle impostazioni cliente, per ciascuna mappa apri **Dashboard e ping**. Puoi escludere gli eventi della mappa dalla dashboard conservando il monitoraggio. Per le mappe locali puoi impostare numero e intervallo dei ping. Le impostazioni individuali prevalgono su quelle della mappa, seguite dai valori generali. Le mappe remote e virtuali seguono il monitoraggio della sorgente. Il servizio ICMP riconosce le risposte di rete irraggiungibile e i timeout, mantenendo distinti gli errori di esecuzione. Il ping locale rispetta il numero di pacchetti configurato anche quando il dispositivo non risponde.
 
 ## Monitoraggio della mappa e IP duplicati (2.39.4)
 
