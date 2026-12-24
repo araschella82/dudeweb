@@ -1,4 +1,4 @@
-# DudeWeb 2.39.8
+# DudeWeb 2.39.9
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c08d3f6fb0aa889029b17ec8b283dc05821b06e1/install-dudeweb-2.0.sh -o "$f" &&
-echo "3929db64c3aaa2126bcde468c5d898aa14871adafa28b0ac8e1653024b8f0696  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c840d5ea663da2d3a6da5e93ced32a7b22773bd6/install-dudeweb-2.0.sh -o "$f" &&
+echo "d920ca35b77d6fcefd50c75fb9d6cdad17498392e224edf92a8892259f48359d  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -35,7 +35,7 @@ Nelle mappe locali e nella pagina di importazione puoi aprire **Importa CSV libe
 
 ## Tipologia dispositivo (2.39.2)
 
-Nel modulo **Aggiungi dispositivo** e nella scheda dispositivo puoi selezionare Router proprietà, Router noleggio, Switch, PC, Stampante, Access Point o CPE Micso. La scelta associa l’icona e viene mostrata nella vista grafica e tabellare. I dispositivi esistenti conservano la vista automatica fino alla classificazione. Le mappe virtuali riprendono il tipo della sorgente e le mappe remote DudeWeb possono riceverlo durante la sincronizzazione.
+Nel modulo **Aggiungi dispositivo** e nella scheda dispositivo puoi selezionare Router proprietà, Router noleggio, Switch, PC, Stampante, Access Point o CPE. La scelta associa l’icona e viene mostrata nella vista grafica e tabellare. I dispositivi esistenti conservano la vista automatica fino alla classificazione. Le mappe virtuali riprendono il tipo della sorgente e le mappe remote DudeWeb possono riceverlo durante la sincronizzazione.
 
 ## Visualizzazione delle mappe (2.39.1)
 
