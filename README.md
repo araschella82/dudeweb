@@ -1,4 +1,4 @@
-# DudeWeb 2.39.7
+# DudeWeb 2.39.8
 
 Mappe di rete e monitoraggio ICMP dal container o da MikroTik, con scelta per ogni mappa. Supporta anche importazione di `dude.db` e sincronizzazione SFTP opzionale.
 
@@ -8,8 +8,8 @@ Esegui nella shell del nodo come root. Il comando verifica il file prima di eseg
 
 ```bash
 f=$(mktemp) &&
-curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c517131606554778aeef16a32c7d8588f91353b7/install-dudeweb-2.0.sh -o "$f" &&
-echo "7bda350e395f55f6b21d0a2cb7efea8490d8101e4c0adf4f729f9b32a49fa3ce  $f" | sha256sum -c - &&
+curl -fsSL https://raw.githubusercontent.com/araschella82/dudeweb/c08d3f6fb0aa889029b17ec8b283dc05821b06e1/install-dudeweb-2.0.sh -o "$f" &&
+echo "3929db64c3aaa2126bcde468c5d898aa14871adafa28b0ac8e1653024b8f0696  $f" | sha256sum -c - &&
 bash "$f"
 ```
 
@@ -17,9 +17,9 @@ L’installatore crea un nuovo LXC Debian 12 o 13 amd64 non privilegiato con 2 v
 
 Al termine apri l’indirizzo HTTPS mostrato, verifica l’impronta del certificato autofirmato e recupera la password di `admin` con il comando indicato. Cambiala al primo accesso. Limita l’accesso alla rete di gestione o a una VPN.
 
-## Navigazione della mappa (2.39.7)
+## Navigazione della mappa (2.39.8)
 
-I comandi di monitoraggio, il riepilogo e lo storico sono sotto la mappa. La rotellina del mouse sopra la mappa grafica esegue lo zoom sul punto indicato dal cursore.
+I comandi di monitoraggio, il riepilogo e lo storico sono sotto la mappa. La rotellina del mouse sopra la mappa grafica esegue lo zoom sul punto indicato dal cursore. Tieni premuta la rotellina (tasto centrale) e muovi il mouse per spostare la mappa, anche partendo da un dispositivo. In modalità modifica i dispositivi restano fermi.
 
 ## Dashboard e ping della mappa (2.39.6)
 
